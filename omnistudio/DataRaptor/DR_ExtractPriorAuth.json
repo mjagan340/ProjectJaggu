@@ -1,0 +1,104 @@
+{
+  "sType": "DataRaptor",
+  "sSubType": "Extract",
+  "sName": "DR_ExtractPriorAuth",
+  "dVersion": 1,
+  "bIsActive": true,
+  "sDescription": "Extracts prior authorization details with related member and provider information for EDI 278 processing.",
+  "sInterfaceObjectName": "PriorAuthorization__c",
+  "lFields": [
+    {
+      "sObjectFieldName": "Id",
+      "sOutputFieldName": "PriorAuthId",
+      "sFieldType": "Id"
+    },
+    {
+      "sObjectFieldName": "Member__r.Name",
+      "sOutputFieldName": "MemberName",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "Member__c",
+      "sOutputFieldName": "MemberId",
+      "sFieldType": "Id"
+    },
+    {
+      "sObjectFieldName": "Status__c",
+      "sOutputFieldName": "Status",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "ServiceType__c",
+      "sOutputFieldName": "ServiceType",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "CertificationType__c",
+      "sOutputFieldName": "CertificationType",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "ProcedureCodes__c",
+      "sOutputFieldName": "ProcedureCodes",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "DiagnosisCodes__c",
+      "sOutputFieldName": "DiagnosisCodes",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "RequestingProvider__r.Name",
+      "sOutputFieldName": "RequestingProviderName",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "RequestingProvider__r.NPI__c",
+      "sOutputFieldName": "RequestingProviderNPI",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "ServicingProvider__r.Name",
+      "sOutputFieldName": "ServicingProviderName",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "ServicingProvider__r.NPI__c",
+      "sOutputFieldName": "ServicingProviderNPI",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "EffectiveStartDate__c",
+      "sOutputFieldName": "EffectiveStartDate",
+      "sFieldType": "Date"
+    },
+    {
+      "sObjectFieldName": "EffectiveEndDate__c",
+      "sOutputFieldName": "EffectiveEndDate",
+      "sFieldType": "Date"
+    },
+    {
+      "sObjectFieldName": "EstimatedAmount__c",
+      "sOutputFieldName": "EstimatedAmount",
+      "sFieldType": "Currency"
+    },
+    {
+      "sObjectFieldName": "ClinicalNotes__c",
+      "sOutputFieldName": "ClinicalNotes",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "X12TrackingId__c",
+      "sOutputFieldName": "X12TrackingId",
+      "sFieldType": "String"
+    }
+  ],
+  "lFilters": [
+    {
+      "sFieldName": "Id",
+      "sOperator": "=",
+      "sValue": "%PriorAuthId%",
+      "sFieldType": "Id"
+    }
+  ]
+}

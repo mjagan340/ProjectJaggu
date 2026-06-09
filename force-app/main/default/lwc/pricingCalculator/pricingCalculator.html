@@ -1,0 +1,73 @@
+<template>
+    <lightning-card title="See Your Savings" icon-name="utility:trending">
+        <div class="slds-p-around_medium">
+            <p class="slds-text-body_regular slds-m-bottom_medium">
+                Calculate your estimated monthly share amount and see how much you could save compared to traditional insurance.
+            </p>
+
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                    <lightning-input
+                        type="number"
+                        label="Household Size"
+                        value={householdSize}
+                        min="1"
+                        max="20"
+                        onchange={handleHouseholdChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                    <lightning-input
+                        type="number"
+                        label="Primary Member Age"
+                        value={primaryAge}
+                        min="18"
+                        max="64"
+                        onchange={handleAgeChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                    <lightning-combobox
+                        label="AHP Tier"
+                        value={ahpTier}
+                        options={tierOptions}
+                        onchange={handleTierChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <div class="slds-m-top_medium slds-m-bottom_medium">
+                <lightning-button
+                    variant="brand"
+                    label="Calculate My Savings"
+                    onclick={handleCalculate}
+                    class="slds-m-right_small">
+                </lightning-button>
+            </div>
+
+            <template if:true={estimate}>
+                <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                        <div class="slds-box slds-text-align_center result-card">
+                            <p class="slds-text-title_caps">Monthly Share</p>
+                            <p class="slds-text-heading_large">${estimate.monthlyShare}</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                        <div class="slds-box slds-text-align_center result-card">
+                            <p class="slds-text-title_caps">Annual Share</p>
+                            <p class="slds-text-heading_large">${estimate.annualShare}</p>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_small">
+                        <div class="slds-box slds-text-align_center result-card savings">
+                            <p class="slds-text-title_caps">Annual Savings</p>
+                            <p class="slds-text-heading_large">${estimate.annualSavings}</p>
+                            <p class="slds-text-body_small">vs. average insurance</p>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

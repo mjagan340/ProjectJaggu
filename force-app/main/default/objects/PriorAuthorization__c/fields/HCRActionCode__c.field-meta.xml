@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>HCRActionCode__c</fullName>
+    <label>HCR Action Code</label>
+    <type>Text</type>
+    <length>5</length>
+    <required>false</required>
+    <description>Health Care Services Review action code from EDI 278 response (A1=Certified, A2=Modified, A3=Not Certified, A4=Pended, A6=Modified).</description>
+</CustomField>

@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title="Find a Provider" icon-name="utility:location">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-bottom_small">
+                    <lightning-input
+                        label="Search by Name"
+                        value={searchText}
+                        onchange={handleSearchTextChange}
+                        placeholder="Provider name...">
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-bottom_small">
+                    <lightning-combobox
+                        label="Specialty"
+                        value={selectedSpecialty}
+                        options={specialtyOptions}
+                        onchange={handleSpecialtyChange}
+                        placeholder="All Specialties">
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-bottom_small">
+                    <lightning-input
+                        label="City or ZIP"
+                        value={locationFilter}
+                        onchange={handleLocationChange}
+                        placeholder="City or ZIP code">
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4 slds-p-bottom_small">
+                    <lightning-combobox
+                        label="Network Tier"
+                        value={selectedTier}
+                        options={tierOptions}
+                        onchange={handleTierChange}>
+                    </lightning-combobox>
+                </div>
+            </div>
+
+            <div class="slds-m-bottom_medium">
+                <lightning-button variant="brand" label="Search" onclick={handleSearch}></lightning-button>
+                <lightning-button variant="neutral" label="Clear" onclick={handleClear} class="slds-m-left_small"></lightning-button>
+            </div>
+
+            <template if:true={searchDescription}>
+                <p class="slds-text-body_small slds-m-bottom_small">{searchDescription}</p>
+            </template>
+
+            <template if:true={hasResults}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={providers} for:item="provider">
+                        <div key={provider.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-bottom_medium">
+                            <lightning-card>
+                                <div class="slds-p-around_small">
+                                    <h3 class="slds-text-heading_small">{provider.name}</h3>
+                                    <p class="slds-text-body_small slds-text-color_weak">{provider.specialty}</p>
+                                    <p class="slds-m-top_x-small">{provider.streetAddress}</p>
+                                    <p>{provider.city}, {provider.state} {provider.postalCode}</p>
+                                    <p class="slds-m-top_x-small">{provider.phone}</p>
+                                    <div class="slds-m-top_small">
+                                        <lightning-badge label={provider.networkTier}></lightning-badge>
+                                        <template if:true={provider.acceptingNewPatients}>
+                                            <lightning-badge label="Accepting Patients" class="slds-m-left_xx-small"></lightning-badge>
+                                        </template>
+                                    </div>
+                                    <template if:true={provider.distanceMiles}>
+                                        <p class="slds-text-body_small slds-m-top_x-small">{provider.distanceMiles} miles away</p>
+                                    </template>
+                                </div>
+                            </lightning-card>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:false={hasResults}>
+                <template if:true={hasSearched}>
+                    <div class="slds-text-align_center slds-p-around_large">
+                        <p class="slds-text-color_weak">No providers found matching your criteria. Try broadening your search.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,62 @@
+{
+  "sType": "DataRaptor",
+  "sSubType": "Load",
+  "sName": "DR_CreateMemberEnrollment",
+  "dVersion": 1,
+  "bIsActive": true,
+  "sDescription": "Creates or updates a MemberEnrollment__c record from the enrollment OmniScript data.",
+  "sInterfaceObjectName": "MemberEnrollment__c",
+  "lFields": [
+    {
+      "sObjectFieldName": "Member__c",
+      "sInputFieldName": "MemberId",
+      "sFieldType": "Id"
+    },
+    {
+      "sObjectFieldName": "Status__c",
+      "sInputFieldName": "EnrollmentStatus",
+      "sFieldType": "String",
+      "sDefaultValue": "Pending"
+    },
+    {
+      "sObjectFieldName": "AHPTier__c",
+      "sInputFieldName": "AHPTier",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "MonthlyShareAmount__c",
+      "sInputFieldName": "MonthlyShareAmount",
+      "sFieldType": "Currency"
+    },
+    {
+      "sObjectFieldName": "HouseholdSize__c",
+      "sInputFieldName": "HouseholdSize",
+      "sFieldType": "Number"
+    },
+    {
+      "sObjectFieldName": "FaithStatementAccepted__c",
+      "sInputFieldName": "FaithStatementAccepted",
+      "sFieldType": "Boolean"
+    },
+    {
+      "sObjectFieldName": "EnrollmentDate__c",
+      "sInputFieldName": "EnrollmentDate",
+      "sFieldType": "Date"
+    },
+    {
+      "sObjectFieldName": "PrimaryContactEmail__c",
+      "sInputFieldName": "Email",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "PrimaryContactPhone__c",
+      "sInputFieldName": "Phone",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "PreExistingConditions__c",
+      "sInputFieldName": "PreExistingConditions",
+      "sFieldType": "String"
+    }
+  ]
+}

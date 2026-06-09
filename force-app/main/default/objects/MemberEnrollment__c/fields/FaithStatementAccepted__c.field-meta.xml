@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>FaithStatementAccepted__c</fullName>
+    <label>Faith Statement Accepted</label>
+    <type>Checkbox</type>
+    <defaultValue>false</defaultValue>
+    <description>Whether the member has accepted the statement of faith.</description>
+</CustomField>

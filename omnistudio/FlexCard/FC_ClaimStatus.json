@@ -1,0 +1,106 @@
+{
+  "sType": "FlexCard",
+  "sName": "FC_ClaimStatus",
+  "dVersion": 1,
+  "bIsActive": true,
+  "bIsLwcEnabled": true,
+  "sDescription": "Displays list of submitted medical bills with sharing status, amounts, and progress for the member portal.",
+  "sDataSource": "DataRaptor",
+  "sDataSourceName": "DR_ExtractMemberBills",
+  "lStates": [
+    {
+      "sName": "Active",
+      "bIsDefault": true,
+      "lComponents": [
+        {
+          "sName": "Header",
+          "sType": "Text",
+          "iOrder": 1,
+          "mProperties": {
+            "text": "My Medical Bills",
+            "textType": "heading",
+            "size": "large"
+          }
+        },
+        {
+          "sName": "StatusFilter",
+          "sType": "Block",
+          "iOrder": 2,
+          "mProperties": {
+            "sLayout": "horizontal"
+          },
+          "lChildren": [
+            {
+              "sName": "FilterAll",
+              "sType": "Action",
+              "mProperties": { "sLabel": "All", "sActionType": "Filter", "sFilterValue": "" }
+            },
+            {
+              "sName": "FilterSubmitted",
+              "sType": "Action",
+              "mProperties": { "sLabel": "Submitted", "sActionType": "Filter", "sFilterValue": "Submitted" }
+            },
+            {
+              "sName": "FilterUnderReview",
+              "sType": "Action",
+              "mProperties": { "sLabel": "Under Review", "sActionType": "Filter", "sFilterValue": "UnderReview" }
+            },
+            {
+              "sName": "FilterShared",
+              "sType": "Action",
+              "mProperties": { "sLabel": "Shared", "sActionType": "Filter", "sFilterValue": "Shared" }
+            }
+          ]
+        },
+        {
+          "sName": "BillsList",
+          "sType": "DataTable",
+          "iOrder": 3,
+          "mProperties": {
+            "sDataSourceField": "Bills",
+            "lColumns": [
+              { "sFieldName": "Name", "sLabel": "Bill #", "sType": "text" },
+              { "sFieldName": "DateOfService__c", "sLabel": "Date of Service", "sType": "date" },
+              { "sFieldName": "Provider__r.Name", "sLabel": "Provider", "sType": "text" },
+              { "sFieldName": "BilledAmount__c", "sLabel": "Billed Amount", "sType": "currency" },
+              { "sFieldName": "DiscountAmount__c", "sLabel": "Discount", "sType": "currency" },
+              { "sFieldName": "EligibleAmount__c", "sLabel": "Eligible", "sType": "currency" },
+              { "sFieldName": "MemberResponsibility__c", "sLabel": "Your Responsibility", "sType": "currency" },
+              { "sFieldName": "SharedAmount__c", "sLabel": "Shared Amount", "sType": "currency" },
+              { "sFieldName": "SharingStatus__c", "sLabel": "Status", "sType": "badge" }
+            ],
+            "bSortable": true,
+            "sSortField": "DateOfService__c",
+            "sSortOrder": "DESC"
+          }
+        },
+        {
+          "sName": "SummaryTotals",
+          "sType": "Block",
+          "iOrder": 4,
+          "mProperties": {
+            "sLayout": "horizontal",
+            "columns": 3
+          },
+          "lChildren": [
+            {
+              "sName": "TotalBilled",
+              "sType": "Text",
+              "mProperties": { "text": "Total Billed: ${TotalBilledAmount}", "textType": "value" }
+            },
+            {
+              "sName": "TotalShared",
+              "sType": "Text",
+              "mProperties": { "text": "Total Shared: ${TotalSharedAmount}", "textType": "value" }
+            },
+            {
+              "sName": "TotalSaved",
+              "sType": "Text",
+              "mProperties": { "text": "Total Saved: ${TotalDiscountAmount}", "textType": "value" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

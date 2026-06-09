@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>TrackingId__c</fullName>
+    <label>Tracking ID</label>
+    <type>Text</type>
+    <length>50</length>
+    <isFilteringDisabled>false</isFilteringDisabled>
+    <isNameField>false</isNameField>
+    <isSortingDisabled>false</isSortingDisabled>
+    <description>X12 interchange tracking ID for the prior authorization.</description>
+</CustomField>

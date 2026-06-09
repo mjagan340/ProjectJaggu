@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ServicingProvider__c</fullName>
+    <label>Servicing Provider</label>
+    <type>Lookup</type>
+    <referenceTo>ProviderNetwork__c</referenceTo>
+    <relationshipName>ServicingAuthorizations</relationshipName>
+    <relationshipLabel>Servicing Authorizations</relationshipLabel>
+    <required>false</required>
+    <description>The provider who will perform the service.</description>
+</CustomField>

@@ -1,0 +1,139 @@
+{
+  "sType": "FlexCard",
+  "sName": "FC_ProviderSearch",
+  "dVersion": 1,
+  "bIsActive": true,
+  "bIsLwcEnabled": true,
+  "sDescription": "Provider directory search with filtering by specialty, location, network tier, and accepting status.",
+  "sDataSource": "DataRaptor",
+  "sDataSourceName": "DR_SearchProviders",
+  "lStates": [
+    {
+      "sName": "Active",
+      "bIsDefault": true,
+      "lComponents": [
+        {
+          "sName": "SearchHeader",
+          "sType": "Text",
+          "iOrder": 1,
+          "mProperties": { "text": "Find a Provider", "textType": "heading", "size": "large" }
+        },
+        {
+          "sName": "SearchFilters",
+          "sType": "Block",
+          "iOrder": 2,
+          "mProperties": { "sLayout": "horizontal", "columns": 4 },
+          "lChildren": [
+            {
+              "sName": "SpecialtyFilter",
+              "sType": "Select",
+              "mProperties": {
+                "sLabel": "Specialty",
+                "sFieldName": "Specialty__c",
+                "lOptions": [
+                  { "sLabel": "All Specialties", "sValue": "" },
+                  { "sLabel": "Family Medicine", "sValue": "FamilyMedicine" },
+                  { "sLabel": "Internal Medicine", "sValue": "InternalMedicine" },
+                  { "sLabel": "Cardiology", "sValue": "Cardiology" },
+                  { "sLabel": "Orthopedics", "sValue": "Orthopedics" },
+                  { "sLabel": "Pediatrics", "sValue": "Pediatrics" },
+                  { "sLabel": "OB/GYN", "sValue": "OBGYN" },
+                  { "sLabel": "General Surgery", "sValue": "GeneralSurgery" },
+                  { "sLabel": "Urgent Care", "sValue": "UrgentCare" }
+                ]
+              }
+            },
+            {
+              "sName": "LocationFilter",
+              "sType": "Text",
+              "mProperties": { "sLabel": "City or ZIP Code", "sFieldName": "Location" }
+            },
+            {
+              "sName": "NetworkTierFilter",
+              "sType": "Select",
+              "mProperties": {
+                "sLabel": "Network Tier",
+                "sFieldName": "NetworkTier__c",
+                "lOptions": [
+                  { "sLabel": "All Tiers", "sValue": "" },
+                  { "sLabel": "Preferred", "sValue": "Preferred" },
+                  { "sLabel": "Standard", "sValue": "Standard" }
+                ]
+              }
+            },
+            {
+              "sName": "AcceptingFilter",
+              "sType": "Checkbox",
+              "mProperties": { "sLabel": "Accepting New Patients Only", "sFieldName": "AcceptingNewPatients__c" }
+            }
+          ]
+        },
+        {
+          "sName": "SearchButton",
+          "sType": "Action",
+          "iOrder": 3,
+          "mProperties": {
+            "sLabel": "Search",
+            "sActionType": "Search",
+            "sVariant": "brand"
+          }
+        },
+        {
+          "sName": "ResultsCount",
+          "sType": "Text",
+          "iOrder": 4,
+          "mProperties": { "text": "{ResultCount} providers found", "textType": "subtitle" }
+        },
+        {
+          "sName": "ProviderResults",
+          "sType": "Repeat",
+          "iOrder": 5,
+          "mProperties": {
+            "sDataSourceField": "Providers",
+            "sLayout": "card-grid",
+            "columns": 3
+          },
+          "lChildren": [
+            {
+              "sName": "ProviderCard",
+              "sType": "Block",
+              "mProperties": { "sCardStyle": "slds-card" },
+              "lChildren": [
+                {
+                  "sName": "ProviderName",
+                  "sType": "Text",
+                  "mProperties": { "text": "{Name}", "textType": "heading", "size": "small" }
+                },
+                {
+                  "sName": "ProviderSpecialty",
+                  "sType": "Text",
+                  "mProperties": { "text": "{Specialty__c}", "textType": "subtitle" }
+                },
+                {
+                  "sName": "ProviderAddress",
+                  "sType": "Text",
+                  "mProperties": { "text": "{StreetAddress__c}, {City__c}, {State__c} {PostalCode__c}" }
+                },
+                {
+                  "sName": "ProviderPhone",
+                  "sType": "Text",
+                  "mProperties": { "text": "{Phone__c}" }
+                },
+                {
+                  "sName": "NetworkBadge",
+                  "sType": "Badge",
+                  "mProperties": { "text": "{NetworkTier__c}", "sVariant": "success" }
+                },
+                {
+                  "sName": "AcceptingBadge",
+                  "sType": "Badge",
+                  "mProperties": { "text": "Accepting Patients", "sCondition": "{AcceptingNewPatients__c} == true", "sVariant": "info" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "sOmniScriptId": null,
+  "bReusable": true,
+  "bLazyLoad": false,
+  "sType": "IntegrationProcedure",
+  "sSubType": "IP_278_Orchestration",
+  "sLang": "en_US",
+  "dVersion": 1,
+  "bIsActive": true,
+  "sDescription": "Orchestrates EDI 278 prior authorization request flow: extracts PA data, generates X12, sends to clearinghouse, and updates records.",
+  "lElements": [
+    {
+      "sName": "ExtractPriorAuth",
+      "sType": "DataRaptor Extract Action",
+      "iOrder": 1,
+      "bActive": true,
+      "sDescription": "Extract prior authorization details with member and provider data",
+      "mProperties": {
+        "DataRaptorName": "DR_ExtractPriorAuth",
+        "InputMap": {
+          "PriorAuthId": "%PriorAuthId%"
+        },
+        "OutputMap": {
+          "MemberName": "MemberName",
+          "MemberId": "MemberId",
+          "ServiceType": "ServiceType",
+          "CertificationType": "CertificationType",
+          "ProcedureCodes": "ProcedureCodes",
+          "DiagnosisCodes": "DiagnosisCodes",
+          "RequestingProviderName": "RequestingProviderName",
+          "RequestingProviderNPI": "RequestingProviderNPI",
+          "ServicingProviderName": "ServicingProviderName",
+          "ServicingProviderNPI": "ServicingProviderNPI",
+          "EffectiveStartDate": "EffectiveStartDate",
+          "EffectiveEndDate": "EffectiveEndDate",
+          "EstimatedAmount": "EstimatedAmount"
+        }
+      }
+    },
+    {
+      "sName": "SendEDI278Request",
+      "sType": "Remote Action",
+      "iOrder": 2,
+      "bActive": true,
+      "sDescription": "Call EDI278Service to generate X12 278 and send to clearinghouse",
+      "mProperties": {
+        "ClassName": "EDI278Service",
+        "MethodName": "generateAndSend278Request",
+        "InputMap": {
+          "priorAuthId": "%PriorAuthId%"
+        },
+        "OutputMap": {
+          "trackingId": "TrackingId",
+          "isSuccess": "IsSuccess",
+          "errorMessage": "ErrorMessage",
+          "actionCode": "ActionCode",
+          "status": "Status"
+        },
+        "RemoteOptions": {
+          "preTransformBundle": "",
+          "postTransformBundle": ""
+        }
+      }
+    },
+    {
+      "sName": "UpdatePriorAuth",
+      "sType": "DataRaptor Load Action",
+      "iOrder": 3,
+      "bActive": true,
+      "sDescription": "Update PriorAuthorization__c with submission status and tracking ID",
+      "sCondition": "%SendEDI278Request:IsSuccess% == true",
+      "mProperties": {
+        "DataRaptorName": "DR_UpdatePriorAuthStatus",
+        "InputMap": {
+          "PriorAuthId": "%PriorAuthId%",
+          "TrackingId": "%SendEDI278Request:TrackingId%",
+          "Status": "Submitted"
+        }
+      }
+    },
+    {
+      "sName": "ReturnResponse",
+      "sType": "Response Action",
+      "iOrder": 4,
+      "bActive": true,
+      "sDescription": "Return submission result to the calling OmniScript",
+      "mProperties": {
+        "ResponseMap": {
+          "TrackingId": "%SendEDI278Request:TrackingId%",
+          "IsSuccess": "%SendEDI278Request:IsSuccess%",
+          "ErrorMessage": "%SendEDI278Request:ErrorMessage%",
+          "Status": "%SendEDI278Request:Status%"
+        }
+      }
+    }
+  ]
+}

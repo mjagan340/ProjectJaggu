@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>EDI 278 Response</label>
+    <pluralLabel>EDI 278 Responses</pluralLabel>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <eventType>HighVolume</eventType>
+    <publishBehavior>PublishAfterCommit</publishBehavior>
+    <description>Platform event for receiving inbound EDI 278 responses from the clearinghouse for async processing.</description>
+</CustomObject>

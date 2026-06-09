@@ -1,0 +1,250 @@
+{
+  "sType": "OmniScript",
+  "sSubType": "MediShare",
+  "sName": "BillSubmission",
+  "sLang": "en_US",
+  "dVersion": 1,
+  "bIsActive": true,
+  "bIsReusable": false,
+  "bIsLwcEnabled": true,
+  "sDescription": "Guided flow for submitting medical bills for sharing. Captures member verification, provider info, bill details, and supporting documents.",
+  "lElements": [
+    {
+      "sName": "StepMemberVerification",
+      "sType": "Step",
+      "iOrder": 1,
+      "bActive": true,
+      "sLabel": "Member Verification",
+      "lElements": [
+        {
+          "sName": "MemberLookup",
+          "sType": "Lookup",
+          "iOrder": 1,
+          "bRequired": true,
+          "sLabel": "Member Name or ID",
+          "mProperties": {
+            "objectName": "Account",
+            "displayField": "Name",
+            "valueField": "Id"
+          }
+        },
+        {
+          "sName": "VerifyEnrollment",
+          "sType": "DataRaptor Extract Action",
+          "iOrder": 2,
+          "mProperties": {
+            "DataRaptorName": "DR_VerifyMemberEnrollment",
+            "InputMap": { "MemberId": "%MemberLookup%" },
+            "OutputMap": {
+              "IsActive": "MemberIsActive",
+              "EnrollmentId": "EnrollmentId",
+              "AHPTier": "MemberAHPTier",
+              "AHPRemaining": "AHPRemaining"
+            }
+          }
+        },
+        {
+          "sName": "ActiveStatus",
+          "sType": "Text",
+          "iOrder": 3,
+          "bReadOnly": true,
+          "sLabel": "Enrollment Status"
+        },
+        {
+          "sName": "AHPRemaining",
+          "sType": "Currency",
+          "iOrder": 4,
+          "bReadOnly": true,
+          "sLabel": "AHP Remaining This Year"
+        }
+      ]
+    },
+    {
+      "sName": "StepProviderInfo",
+      "sType": "Step",
+      "iOrder": 2,
+      "bActive": true,
+      "sLabel": "Provider Information",
+      "lElements": [
+        {
+          "sName": "ProviderLookup",
+          "sType": "Lookup",
+          "iOrder": 1,
+          "bRequired": true,
+          "sLabel": "Provider",
+          "mProperties": {
+            "objectName": "ProviderNetwork__c",
+            "displayField": "Name",
+            "valueField": "Id",
+            "additionalFields": ["NPI__c", "Specialty__c", "NetworkTier__c"]
+          }
+        },
+        {
+          "sName": "FacilityName",
+          "sType": "Text",
+          "iOrder": 2,
+          "bRequired": false,
+          "sLabel": "Facility Name (if different from provider)"
+        }
+      ]
+    },
+    {
+      "sName": "StepBillDetails",
+      "sType": "Step",
+      "iOrder": 3,
+      "bActive": true,
+      "sLabel": "Bill Details",
+      "lElements": [
+        {
+          "sName": "DateOfService",
+          "sType": "Date",
+          "iOrder": 1,
+          "bRequired": true,
+          "sLabel": "Date of Service"
+        },
+        {
+          "sName": "BilledAmount",
+          "sType": "Currency",
+          "iOrder": 2,
+          "bRequired": true,
+          "sLabel": "Total Billed Amount"
+        },
+        {
+          "sName": "ProcedureCodes",
+          "sType": "Text",
+          "iOrder": 3,
+          "bRequired": true,
+          "sLabel": "Procedure Code(s)",
+          "mProperties": {
+            "helpText": "CPT/HCPCS codes, comma-separated"
+          }
+        },
+        {
+          "sName": "DiagnosisCodes",
+          "sType": "Text",
+          "iOrder": 4,
+          "bRequired": true,
+          "sLabel": "Diagnosis Code(s)",
+          "mProperties": {
+            "helpText": "ICD-10 codes, comma-separated"
+          }
+        },
+        {
+          "sName": "BillDescription",
+          "sType": "Text Area",
+          "iOrder": 5,
+          "bRequired": false,
+          "sLabel": "Description of Services"
+        },
+        {
+          "sName": "HasPriorAuth",
+          "sType": "Radio",
+          "iOrder": 6,
+          "bRequired": true,
+          "sLabel": "Was prior authorization obtained?",
+          "lOptions": [
+            { "sLabel": "Yes", "sValue": "Yes" },
+            { "sLabel": "No", "sValue": "No" },
+            { "sLabel": "Not Required", "sValue": "NotRequired" }
+          ]
+        },
+        {
+          "sName": "PriorAuthLookup",
+          "sType": "Lookup",
+          "iOrder": 7,
+          "bRequired": false,
+          "sLabel": "Prior Authorization",
+          "sCondition": "%HasPriorAuth% == 'Yes'",
+          "mProperties": {
+            "objectName": "PriorAuthorization__c",
+            "displayField": "Name",
+            "valueField": "Id",
+            "whereClause": "Member__c = '%StepMemberVerification:MemberLookup%' AND Status__c = 'Approved'"
+          }
+        }
+      ]
+    },
+    {
+      "sName": "StepDocumentUpload",
+      "sType": "Step",
+      "iOrder": 4,
+      "bActive": true,
+      "sLabel": "Upload Documents",
+      "lElements": [
+        {
+          "sName": "UploadInstructions",
+          "sType": "Text Block",
+          "iOrder": 1,
+          "mProperties": {
+            "text": "Please upload the Explanation of Benefits (EOB) and itemized bill from your provider. Both documents are required for bill processing.",
+            "textType": "richText"
+          }
+        },
+        {
+          "sName": "EOBUpload",
+          "sType": "File",
+          "iOrder": 2,
+          "bRequired": true,
+          "sLabel": "Explanation of Benefits (EOB)",
+          "mProperties": {
+            "acceptedFormats": ".pdf,.jpg,.png",
+            "maxFiles": 3
+          }
+        },
+        {
+          "sName": "ItemizedBillUpload",
+          "sType": "File",
+          "iOrder": 3,
+          "bRequired": true,
+          "sLabel": "Itemized Bill",
+          "mProperties": {
+            "acceptedFormats": ".pdf,.jpg,.png",
+            "maxFiles": 3
+          }
+        }
+      ]
+    },
+    {
+      "sName": "StepSubmit",
+      "sType": "Step",
+      "iOrder": 5,
+      "bActive": true,
+      "sLabel": "Review & Submit",
+      "lElements": [
+        {
+          "sName": "SubmitBill",
+          "sType": "DataRaptor Load Action",
+          "iOrder": 1,
+          "mProperties": {
+            "DataRaptorName": "DR_CreateMedicalBill",
+            "InputMap": {
+              "MemberId": "%StepMemberVerification:MemberLookup%",
+              "ProviderId": "%StepProviderInfo:ProviderLookup%",
+              "DateOfService": "%StepBillDetails:DateOfService%",
+              "BilledAmount": "%StepBillDetails:BilledAmount%",
+              "ProcedureCodes": "%StepBillDetails:ProcedureCodes%",
+              "DiagnosisCodes": "%StepBillDetails:DiagnosisCodes%",
+              "PriorAuthId": "%StepBillDetails:PriorAuthLookup%",
+              "Notes": "%StepBillDetails:BillDescription%",
+              "SharingStatus": "Submitted"
+            }
+          }
+        },
+        {
+          "sName": "SubmissionConfirmation",
+          "sType": "Text Block",
+          "iOrder": 2,
+          "mProperties": {
+            "text": "Your medical bill has been submitted successfully. Our team will review it and process it for sharing. You can track the status in your Member Dashboard.",
+            "textType": "richText"
+          }
+        }
+      ]
+    }
+  ],
+  "mNavigation": {
+    "bShowPrevious": true,
+    "bShowNext": true,
+    "sSubmitLabel": "Submit Bill"
+  }
+}
