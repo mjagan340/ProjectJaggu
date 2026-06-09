@@ -16,3 +16,12 @@ The `sfdx-project.json` file contains useful configuration information for your 
 - [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
 - [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
 - [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+
+
+##
+
+Remaining manual steps
+OmniStudio components: The JSONs in omnistudio/ are DataPack-style blueprints. Build them in the OmniStudio Designers (OmniScripts, FlexCards, DataRaptors, IP) per those definitions, or use the vlocity build tool with real exported DataPacks. The Apex remote actions (EDI278Service, PricingCalculator) they reference are already deployed.
+Member Portal: Open Digital Experiences > All Sites > MediShare Member Portal in Experience Builder, add the LWCs/OmniStudio components to pages, and publish.
+Named Credential: Point EDI_Clearinghouse to your real clearinghouse URL and configure authentication.
+Google API key: Set the actual key in AddressSearchController.
