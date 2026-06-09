@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Member Enrollment</label>
+    <pluralLabel>Member Enrollments</pluralLabel>
+    <nameField>
+        <label>Enrollment Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>ENR-{000000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <description>Tracks member enrollment status, plan selection, monthly share amounts, and faith statement for the MediShare health care sharing platform.</description>
+</CustomObject>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AHPTier__c</fullName>
+    <label>AHP Tier</label>
+    <type>Picklist</type>
+    <required>true</required>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value><fullName>3000</fullName><default>false</default><label>$3,000</label></value>
+            <value><fullName>6000</fullName><default>false</default><label>$6,000</label></value>
+            <value><fullName>9000</fullName><default>false</default><label>$9,000</label></value>
+            <value><fullName>12000</fullName><default>false</default><label>$12,000</label></value>
+        </valueSetDefinition>
+    </valueSet>
+    <description>Annual Household Portion tier selected by the member.</description>
+</CustomField>

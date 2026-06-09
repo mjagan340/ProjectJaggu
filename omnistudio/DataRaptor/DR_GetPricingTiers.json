@@ -1,0 +1,35 @@
+{
+  "sType": "DataRaptor",
+  "sSubType": "Extract",
+  "sName": "DR_GetPricingTiers",
+  "dVersion": 1,
+  "bIsActive": true,
+  "sDescription": "Retrieves pricing tier information based on household size for AHP selection during enrollment.",
+  "sInterfaceObjectName": "MemberEnrollment__c",
+  "sCustomApexClass": "PricingCalculator",
+  "lFields": [
+    {
+      "sObjectFieldName": "AHPTier__c",
+      "sOutputFieldName": "Tier",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "MonthlyShareAmount__c",
+      "sOutputFieldName": "MonthlyAmount",
+      "sFieldType": "Currency"
+    },
+    {
+      "sObjectFieldName": "HouseholdSize__c",
+      "sOutputFieldName": "HouseholdSize",
+      "sFieldType": "Number"
+    }
+  ],
+  "lFilters": [
+    {
+      "sFieldName": "HouseholdSize__c",
+      "sOperator": "=",
+      "sValue": "%HouseholdSize%",
+      "sFieldType": "Number"
+    }
+  ]
+}

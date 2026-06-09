@@ -1,0 +1,32 @@
+{
+  "sType": "DataRaptor",
+  "sSubType": "Load",
+  "sName": "DR_UpdatePriorAuthStatus",
+  "dVersion": 1,
+  "bIsActive": true,
+  "sDescription": "Updates PriorAuthorization__c record with submission status and X12 tracking ID after EDI 278 transmission.",
+  "sInterfaceObjectName": "PriorAuthorization__c",
+  "sUpsertKey": "Id",
+  "lFields": [
+    {
+      "sObjectFieldName": "Id",
+      "sInputFieldName": "PriorAuthId",
+      "sFieldType": "Id"
+    },
+    {
+      "sObjectFieldName": "Status__c",
+      "sInputFieldName": "Status",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "X12TrackingId__c",
+      "sInputFieldName": "TrackingId",
+      "sFieldType": "String"
+    },
+    {
+      "sObjectFieldName": "RequestDate__c",
+      "sInputFieldName": "RequestDate",
+      "sFieldType": "DateTime"
+    }
+  ]
+}

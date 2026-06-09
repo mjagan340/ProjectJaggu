@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>X12ResponseRefId__c</fullName>
+    <label>X12 Response Reference ID</label>
+    <type>Text</type>
+    <length>50</length>
+    <required>false</required>
+    <description>Reference ID from the EDI 278 response.</description>
+</CustomField>
