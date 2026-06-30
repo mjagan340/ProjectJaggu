@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Tracks member interaction records including call logs, conversation notes, and follow-up tasks.</description>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>Interaction</label>
+    <nameField>
+        <label>Interaction Name</label>
+        <trackHistory>false</trackHistory>
+        <type>AutoNumber</type>
+        <startingNumber>1</startingNumber>
+        <displayFormat>INT-{0000}</displayFormat>
+    </nameField>
+    <pluralLabel>Interactions</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Member__c</fullName>
+        <externalId>false</externalId>
+        <label>Member</label>
+        <deleteConstraint>Restrict</deleteConstraint>
+        <referenceTo>Contact</referenceTo>
+        <relationshipLabel>Interactions</relationshipLabel>
+        <relationshipName>Interactions</relationshipName>
+        <required>true</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Interaction_Type__c</fullName>
+        <externalId>false</externalId>
+        <label>Interaction Type</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Inbound Call</fullName><default>false</default><label>Inbound Call</label></value>
+                <value><fullName>Outbound Call</fullName><default>true</default><label>Outbound Call</label></value>
+                <value><fullName>Email</fullName><default>false</default><label>Email</label></value>
+                <value><fullName>Chat</fullName><default>false</default><label>Chat</label></value>
+                <value><fullName>Portal</fullName><default>false</default><label>Portal</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Call_Reason__c</fullName>
+        <externalId>false</externalId>
+        <label>Call Reason</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>false</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value><fullName>Billing Inquiry</fullName><default>false</default><label>Billing Inquiry</label></value>
+                <value><fullName>Membership Question</fullName><default>false</default><label>Membership Question</label></value>
+                <value><fullName>HIPAA Verification</fullName><default>false</default><label>HIPAA Verification</label></value>
+                <value><fullName>General Inquiry</fullName><default>false</default><label>General Inquiry</label></value>
+                <value><fullName>Claim Status</fullName><default>false</default><label>Claim Status</label></value>
+                <value><fullName>Update Information</fullName><default>false</default><label>Update Information</label></value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>HIPAA_Verified__c</fullName>
+        <externalId>false</externalId>
+        <label>HIPAA Verified</label>
+        <defaultValue>false</defaultValue>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Interaction_Notes__c</fullName>
+        <externalId>false</externalId>
+        <label>Interaction Notes</label>
+        <length>32768</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>5</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Follow_Up_Required__c</fullName>
+        <externalId>false</externalId>
+        <label>Follow Up Required</label>
+        <defaultValue>false</defaultValue>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Related_Case__c</fullName>
+        <externalId>false</externalId>
+        <label>Related Case</label>
+        <referenceTo>Case</referenceTo>
+        <relationshipLabel>Interactions</relationshipLabel>
+        <relationshipName>Interactions</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+</CustomObject>

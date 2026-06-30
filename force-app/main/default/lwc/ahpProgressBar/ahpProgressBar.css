@@ -1,0 +1,16 @@
+.ahp-container {
+    padding: 0.25rem 0;
+}
+
+.ahp-amount {
+    font-weight: 700;
+    margin-top: 0.1rem;
+}
+
+.ahp-met-label .ahp-amount {
+    color: #2e844a;
+}
+
+.slds-progress-bar {
+    height: 12px;
+}

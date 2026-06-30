@@ -1,0 +1,41 @@
+{
+  "Name": "DR_SaveConversation_Load",
+  "Type": "Load",
+  "SubType": "SObject",
+  "Description": "Saves the interaction, case, and task records created during the Start Member Conversation OmniScript.",
+  "PropertySet": {
+    "load": {
+      "objectList": [
+        {
+          "name": "Interaction__c",
+          "alias": "Interaction",
+          "operation": "Insert",
+          "fields": [
+            { "name": "Member__c", "source": "memberId" },
+            { "name": "Interaction_Type__c", "source": "InteractionType" },
+            { "name": "Call_Reason__c", "source": "CallReason" },
+            { "name": "HIPAA_Verified__c", "source": "HIPAAVerified" },
+            { "name": "Interaction_Notes__c", "source": "Notes" },
+            { "name": "Follow_Up_Required__c", "source": "FollowUpRequired" }
+          ]
+        },
+        {
+          "name": "Task",
+          "alias": "FollowUpTask",
+          "operation": "Insert",
+          "condition": "FollowUpRequired = true",
+          "fields": [
+            { "name": "WhoId", "source": "memberId" },
+            { "name": "Subject", "source": "FollowUpSubject" },
+            { "name": "ActivityDate", "source": "FollowUpDate" },
+            { "name": "Description", "source": "FollowUpNotes" },
+            { "name": "Status", "value": "Not Started" },
+            { "name": "Priority", "value": "Normal" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

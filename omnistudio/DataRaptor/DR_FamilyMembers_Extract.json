@@ -1,0 +1,36 @@
+{
+  "Name": "DR_FamilyMembers_Extract",
+  "Type": "Extract",
+  "SubType": "SObject",
+  "Description": "Extracts all family members related to a Household Account for the Family Member FlexCard repeat block.",
+  "PropertySet": {
+    "extract": {
+      "objectList": [
+        {
+          "name": "Contact",
+          "alias": "FamilyMembers",
+          "where": "AccountId = :householdId",
+          "orderBy": "Designation__c ASC, Name ASC",
+          "fields": [
+            { "name": "Id", "alias": "MemberId" },
+            { "name": "Name", "alias": "MemberName" },
+            { "name": "Designation__c", "alias": "Designation" },
+            { "name": "Email", "alias": "Email" },
+            { "name": "Phone", "alias": "Phone" },
+            { "name": "Birthdate", "alias": "DateOfBirth" },
+            { "name": "SSN__c", "alias": "MaskedSSN" },
+            { "name": "MS_Program__c", "alias": "MSProgram" },
+            { "name": "Account_Status__c", "alias": "AccountStatus" },
+            { "name": "Effective_Date__c", "alias": "EffectiveSince" },
+            { "name": "Lapse_in_Membership__c", "alias": "LapseInMembership" },
+            { "name": "Maternity_Event__c", "alias": "MaternityEvent" },
+            { "name": "HIPAA_Expiring_Soon__c", "alias": "HIPAAExpiringSoon" },
+            { "name": "Special_Care__c", "alias": "SpecialCare" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

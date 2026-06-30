@@ -1,0 +1,57 @@
+{
+  "Name": "DR_MemberDetails_Extract",
+  "Type": "Extract",
+  "SubType": "SObject",
+  "Description": "Extracts member details from Contact/Member object for the Member Summary FlexCard and Detail sections.",
+  "PropertySet": {
+    "extract": {
+      "objectList": [
+        {
+          "name": "Contact",
+          "alias": "Member",
+          "where": "Id = :memberId",
+          "fields": [
+            { "name": "Id", "alias": "MemberId" },
+            { "name": "FirstName", "alias": "FirstName" },
+            { "name": "LastName", "alias": "LastName" },
+            { "name": "Name", "alias": "MemberName" },
+            { "name": "Member_ID__c", "alias": "MemberID" },
+            { "name": "Account_Status__c", "alias": "AccountStatus" },
+            { "name": "Effective_Date__c", "alias": "EffectiveDate" },
+            { "name": "Lapse_in_Membership__c", "alias": "LapseInMembership" },
+            { "name": "HP_or_HID__c", "alias": "HPorHID" },
+            { "name": "Network_Affiliation__c", "alias": "NetworkAffiliation" },
+            { "name": "Badge_Name__c", "alias": "BadgeName" },
+            { "name": "Salutation", "alias": "Prefix" },
+            { "name": "Suffix", "alias": "Suffix" },
+            { "name": "SSN__c", "alias": "MaskedSSN" },
+            { "name": "Birthdate", "alias": "DateOfBirth" },
+            { "name": "Gender__c", "alias": "Gender" },
+            { "name": "Age__c", "alias": "Age" },
+            { "name": "US_Citizen__c", "alias": "USCitizen" },
+            { "name": "Designation__c", "alias": "Designation" },
+            { "name": "MaritalStatus", "alias": "MaritalStatus" },
+            { "name": "Submitted_Covenant__c", "alias": "SubmittedCovenant" },
+            { "name": "Date_Submitted__c", "alias": "DateSubmitted" },
+            { "name": "MailingStreet", "alias": "MailingAddress" },
+            { "name": "MailingCity", "alias": "MailingCity" },
+            { "name": "MailingState", "alias": "MailingState" },
+            { "name": "MailingPostalCode", "alias": "MailingZip" },
+            { "name": "Billing_Street__c", "alias": "BillingAddress" },
+            { "name": "Billing_City__c", "alias": "BillingCity" },
+            { "name": "Billing_State__c", "alias": "BillingState" },
+            { "name": "Billing_Postal_Code__c", "alias": "BillingZip" },
+            { "name": "Email", "alias": "Email" },
+            { "name": "Phone", "alias": "Phone" },
+            { "name": "Preferred_Communication__c", "alias": "PreferredCommunication" },
+            { "name": "Preferred_Contact_Timeframe__c", "alias": "PreferredContactTimeframe" },
+            { "name": "Text_Message_Opt_In__c", "alias": "TextMessageOptIn" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default",
+  "RequiredPermission": "Member_Management"
+}

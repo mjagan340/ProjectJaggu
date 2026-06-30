@@ -1,0 +1,29 @@
+{
+  "Name": "DR_HIPAAAuthorizations_Extract",
+  "Type": "Extract",
+  "SubType": "SObject",
+  "Description": "Extracts all HIPAA Authorization records for a given member to display in the HIPAA Authorization table.",
+  "PropertySet": {
+    "extract": {
+      "objectList": [
+        {
+          "name": "HIPAA_Authorization__c",
+          "alias": "HIPAAAuthorizations",
+          "where": "Member__c = :memberId",
+          "orderBy": "Expiration_Date__c DESC",
+          "fields": [
+            { "name": "Id", "alias": "AuthId" },
+            { "name": "Authorized_Person_Name__c", "alias": "AuthorizedName" },
+            { "name": "Authorized_Phone__c", "alias": "AuthorizedPhone" },
+            { "name": "Authorized_Email__c", "alias": "AuthorizedEmail" },
+            { "name": "Authorization_Status__c", "alias": "Status" },
+            { "name": "Expiration_Date__c", "alias": "ExpirationDate" },
+            { "name": "Relationship_to_Member__c", "alias": "Relationship" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

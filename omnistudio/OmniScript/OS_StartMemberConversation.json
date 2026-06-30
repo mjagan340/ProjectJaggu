@@ -1,0 +1,231 @@
+{
+  "Name": "OS_StartMemberConversation",
+  "Type": "OmniScript",
+  "SubType": "Member",
+  "Language": "English",
+  "IsActive": true,
+  "Description": "Guided conversation flow for service representatives. Prefills member details, verifies HIPAA authorization, captures call reason, creates interaction/case/task records, and logs follow-up actions.",
+  "PropertySet": {
+    "lwcComponent": true,
+    "pubSub": false,
+    "elements": [
+      {
+        "index": 0,
+        "name": "PrefillMemberData",
+        "type": "DataRaptorExtractAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_MemberConversation_Extract",
+          "inputMap": {
+            "memberId": "%memberId%"
+          },
+          "outputPath": "PrefillData"
+        }
+      },
+      {
+        "index": 1,
+        "name": "Step1_VerifyMember",
+        "type": "Step",
+        "label": "Step 1: Verify Member Identity",
+        "active": true,
+        "properties": {
+          "nextButtonLabel": "Next",
+          "prevButtonLabel": "Previous"
+        },
+        "children": [
+          {
+            "name": "MemberName",
+            "type": "Text",
+            "label": "Member Name",
+            "readOnly": true,
+            "prefillValue": "%PrefillData.Member.MemberName%"
+          },
+          {
+            "name": "MemberID",
+            "type": "Text",
+            "label": "Member ID",
+            "readOnly": true,
+            "prefillValue": "%PrefillData.Member.MemberNumber%"
+          },
+          {
+            "name": "DateOfBirth",
+            "type": "Date",
+            "label": "Date of Birth",
+            "readOnly": true,
+            "prefillValue": "%PrefillData.Member.DateOfBirth%"
+          },
+          {
+            "name": "HIPAAVerified",
+            "type": "Checkbox",
+            "label": "I have verified the caller's identity and HIPAA authorization status.",
+            "required": true,
+            "validationMessage": "You must verify HIPAA authorization before proceeding."
+          },
+          {
+            "name": "HIPAAAuthList",
+            "type": "DataTable",
+            "label": "Active HIPAA Authorizations",
+            "dataPath": "%PrefillData.HIPAAAuthorizations%",
+            "columns": [
+              { "fieldName": "AuthorizedName", "label": "Authorized Person" },
+              { "fieldName": "Status", "label": "Status" }
+            ]
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Step2_CallReason",
+        "type": "Step",
+        "label": "Step 2: Call Reason",
+        "active": true,
+        "children": [
+          {
+            "name": "InteractionType",
+            "type": "Select",
+            "label": "Interaction Type",
+            "required": true,
+            "options": [
+              { "value": "Inbound Call", "label": "Inbound Call" },
+              { "value": "Outbound Call", "label": "Outbound Call" },
+              { "value": "Email", "label": "Email" },
+              { "value": "Chat", "label": "Chat" }
+            ]
+          },
+          {
+            "name": "CallReason",
+            "type": "Select",
+            "label": "Call Reason",
+            "required": true,
+            "options": [
+              { "value": "Billing Inquiry", "label": "Billing Inquiry" },
+              { "value": "Membership Question", "label": "Membership Question" },
+              { "value": "HIPAA Verification", "label": "HIPAA Verification" },
+              { "value": "General Inquiry", "label": "General Inquiry" },
+              { "value": "Claim Status", "label": "Claim Status" },
+              { "value": "Update Information", "label": "Update Information" }
+            ]
+          },
+          {
+            "name": "CreateCase",
+            "type": "Checkbox",
+            "label": "Create a Case for this interaction?"
+          },
+          {
+            "name": "CaseSubject",
+            "type": "Text",
+            "label": "Case Subject",
+            "required": true,
+            "conditionalRequired": "%CreateCase% == true",
+            "conditionalDisplay": "%CreateCase% == true"
+          },
+          {
+            "name": "CasePriority",
+            "type": "Select",
+            "label": "Case Priority",
+            "conditionalDisplay": "%CreateCase% == true",
+            "options": [
+              { "value": "Low", "label": "Low" },
+              { "value": "Medium", "label": "Medium" },
+              { "value": "High", "label": "High" }
+            ],
+            "defaultValue": "Medium"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "name": "Step3_Notes",
+        "type": "Step",
+        "label": "Step 3: Notes & Follow-up",
+        "active": true,
+        "children": [
+          {
+            "name": "Notes",
+            "type": "TextArea",
+            "label": "Interaction Notes",
+            "rows": 5,
+            "placeholder": "Enter notes about this interaction..."
+          },
+          {
+            "name": "FollowUpRequired",
+            "type": "Checkbox",
+            "label": "Follow-up Required?"
+          },
+          {
+            "name": "FollowUpSubject",
+            "type": "Text",
+            "label": "Follow-up Subject",
+            "conditionalDisplay": "%FollowUpRequired% == true",
+            "required": true,
+            "conditionalRequired": "%FollowUpRequired% == true"
+          },
+          {
+            "name": "FollowUpDate",
+            "type": "Date",
+            "label": "Follow-up Due Date",
+            "conditionalDisplay": "%FollowUpRequired% == true"
+          },
+          {
+            "name": "FollowUpNotes",
+            "type": "TextArea",
+            "label": "Follow-up Notes",
+            "conditionalDisplay": "%FollowUpRequired% == true",
+            "rows": 3
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "name": "Step4_Review",
+        "type": "Step",
+        "label": "Step 4: Review & Submit",
+        "active": true,
+        "isReview": true,
+        "children": [
+          {
+            "name": "ReviewSummary",
+            "type": "DisplayText",
+            "label": "Review Interaction Summary",
+            "value": "Member: %PrefillData.Member.MemberName%\nInteraction Type: %InteractionType%\nCall Reason: %CallReason%\nHIPAA Verified: %HIPAAVerified%\nFollow-up Required: %FollowUpRequired%"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "name": "SaveConversation",
+        "type": "DataRaptorPostAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_SaveConversation_Load",
+          "inputMap": {
+            "memberId": "%memberId%",
+            "InteractionType": "%InteractionType%",
+            "CallReason": "%CallReason%",
+            "HIPAAVerified": "%HIPAAVerified%",
+            "Notes": "%Notes%",
+            "FollowUpRequired": "%FollowUpRequired%",
+            "FollowUpSubject": "%FollowUpSubject%",
+            "FollowUpDate": "%FollowUpDate%",
+            "FollowUpNotes": "%FollowUpNotes%"
+          }
+        }
+      },
+      {
+        "index": 6,
+        "name": "SuccessMessage",
+        "type": "Step",
+        "label": "Conversation Saved",
+        "active": true,
+        "isLastStep": true,
+        "children": [
+          {
+            "name": "SuccessText",
+            "type": "DisplayText",
+            "value": "The interaction has been successfully saved. A follow-up task has been created if required."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "Name": "FC_HouseholdSummaryCard",
+  "Type": "flex",
+  "Author": "Admin",
+  "Description": "Household summary header card showing household name, address, AHP met/remaining with progress bar, MS program, account status, effective date, HP/HID, share account, and network affiliation.",
+  "PropertySet": {
+    "datasource": {
+      "type": "IntegrationProcedure",
+      "value": "IP_GetHouseholdSummary",
+      "inputMap": {
+        "householdId": "{recordId}"
+      }
+    },
+    "cardLayout": {
+      "type": "singleRecord",
+      "dataPath": "Household"
+    },
+    "fields": [
+      {
+        "label": "Household Name",
+        "value": "{HouseholdName}",
+        "size": "large",
+        "bold": true
+      },
+      {
+        "label": "Address",
+        "value": "{Street}, {City}, {State} {Zip}"
+      },
+      {
+        "label": "AHP Met",
+        "value": "{AHPMetFormatted}",
+        "class": "slds-text-color_success slds-text-heading_medium"
+      },
+      {
+        "label": "AHP Remaining",
+        "value": "{AHPRemainingFormatted}",
+        "class": "slds-text-heading_medium"
+      },
+      {
+        "label": "",
+        "type": "progressBar",
+        "value": "{AHPPercentage}",
+        "max": 100,
+        "conditionalStyle": [
+          { "condition": "{AHPPercentage} >= 100", "class": "slds-progress-bar__value_success" }
+        ]
+      },
+      {
+        "label": "MS Program",
+        "value": "{MSProgram}"
+      },
+      {
+        "label": "Acct Status",
+        "value": "{AccountStatus}",
+        "conditionalStyle": [
+          { "condition": "{AccountStatus} == 'Active'", "class": "slds-badge slds-badge_success" }
+        ]
+      },
+      {
+        "label": "Effective Date",
+        "value": "{EffectiveDate}",
+        "type": "date"
+      },
+      {
+        "label": "HP or HID",
+        "value": "{HPorHID}"
+      },
+      {
+        "label": "Share Acct",
+        "value": "{ShareAccount}"
+      },
+      {
+        "label": "Network Affl...",
+        "value": "{NetworkAffiliation}"
+      }
+    ],
+    "actions": [
+      {
+        "label": "Edit",
+        "type": "navigation",
+        "target": "standard__recordPage",
+        "actionMap": { "recordId": "{HouseholdId}", "actionName": "edit" }
+      },
+      {
+        "label": "Start Conversation",
+        "type": "omniscript",
+        "target": "OS_StartMemberConversation",
+        "actionMap": { "householdId": "{HouseholdId}" }
+      },
+      {
+        "label": "New Opportunity",
+        "type": "quickAction",
+        "target": "NewOpportunity",
+        "actionMap": { "AccountId": "{HouseholdId}" }
+      }
+    ]
+  }
+}

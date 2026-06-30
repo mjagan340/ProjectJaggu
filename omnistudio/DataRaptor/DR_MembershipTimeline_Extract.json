@@ -1,0 +1,31 @@
+{
+  "Name": "DR_MembershipTimeline_Extract",
+  "Type": "Extract",
+  "SubType": "SObject",
+  "Description": "Extracts membership timeline events for a member sorted by date descending.",
+  "PropertySet": {
+    "extract": {
+      "objectList": [
+        {
+          "name": "Membership_Event__c",
+          "alias": "TimelineEvents",
+          "where": "Member__c = :memberId",
+          "orderBy": "Event_Date__c DESC",
+          "limit": 50,
+          "fields": [
+            { "name": "Id", "alias": "EventId" },
+            { "name": "Name", "alias": "EventName" },
+            { "name": "Event_Type__c", "alias": "EventType" },
+            { "name": "Event_Date__c", "alias": "EventDate" },
+            { "name": "Event_Description__c", "alias": "EventDescription" },
+            { "name": "Related_Member__c", "alias": "RelatedMember" },
+            { "name": "New_Value__c", "alias": "NewValue" },
+            { "name": "Old_Value__c", "alias": "OldValue" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

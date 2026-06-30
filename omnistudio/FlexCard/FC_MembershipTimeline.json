@@ -1,0 +1,81 @@
+{
+  "Name": "FC_MembershipTimeline",
+  "Type": "flex",
+  "Author": "Admin",
+  "Description": "Displays the membership event timeline for a member including share changes, AHP changes, add-ons, and milestones. Uses a repeat block sorted by date descending.",
+  "PropertySet": {
+    "datasource": {
+      "type": "DataRaptorExtract",
+      "value": "DR_MembershipTimeline_Extract",
+      "inputMap": {
+        "memberId": "{recordId}"
+      }
+    },
+    "cardLayout": {
+      "type": "timeline",
+      "dataPath": "TimelineEvents"
+    },
+    "emptyState": {
+      "message": "No membership events found for this member.",
+      "icon": "standard:event"
+    },
+    "timelineConfig": {
+      "dateField": "EventDate",
+      "titleField": "EventName",
+      "descriptionField": "EventDescription",
+      "iconField": "EventType",
+      "iconMap": {
+        "Monthly Share Change": "standard:currency",
+        "Graduated HP": "standard:calibration",
+        "Member Add-on": "standard:contact",
+        "Changed AHP": "standard:settings",
+        "Paid First Monthly Share": "standard:payment_gateway",
+        "Joined Med-Share": "standard:account",
+        "Membership Cancelled": "standard:unmatched",
+        "HIPAA Update": "standard:shield"
+      }
+    },
+    "repeatBlock": {
+      "fields": [
+        {
+          "label": "",
+          "value": "{EventName}",
+          "bold": true
+        },
+        {
+          "label": "",
+          "value": "{EventDate}",
+          "type": "dateTime",
+          "class": "slds-text-color_weak slds-text-body_small"
+        },
+        {
+          "label": "",
+          "value": "{EventDescription}",
+          "conditionalDisplay": "{EventDescription} != null"
+        },
+        {
+          "label": "",
+          "value": "{RelatedMember}",
+          "prefix": "By: ",
+          "conditionalDisplay": "{RelatedMember} != null",
+          "class": "slds-text-body_small"
+        }
+      ],
+      "actions": [
+        {
+          "label": "View Details",
+          "type": "navigation",
+          "target": "standard__recordPage",
+          "actionMap": { "recordId": "{EventId}", "actionName": "view" }
+        }
+      ]
+    },
+    "footerActions": [
+      {
+        "label": "Show More",
+        "type": "loadMore",
+        "pageSize": 10
+      }
+    ]
+  }
+}

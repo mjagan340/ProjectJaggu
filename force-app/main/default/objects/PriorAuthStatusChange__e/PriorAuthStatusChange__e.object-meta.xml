@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
-    <label>Prior Auth Status Change</label>
-    <pluralLabel>Prior Auth Status Changes</pluralLabel>
-    <deploymentStatus>Deployed</deploymentStatus>
-    <eventType>HighVolume</eventType>
-    <publishBehavior>PublishAfterCommit</publishBehavior>
-    <description>Platform event fired when a prior authorization status changes via EDI 278 response processing.</description>
-</CustomObject>

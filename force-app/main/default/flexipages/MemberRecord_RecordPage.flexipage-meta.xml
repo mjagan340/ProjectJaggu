@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Member Record page — add FlexCards, LWCs, and OmniScripts via Lightning App Builder after deploy.</description>
+    <flexiPageRegions>
+        <mode>Append</mode>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Member Record Page</masterLabel>
+    <sobjectType>Contact</sobjectType>
+    <template>
+        <name>lightning_RecordPage2</name>
+    </template>
+    <type>RecordPage</type>
+</FlexiPage>

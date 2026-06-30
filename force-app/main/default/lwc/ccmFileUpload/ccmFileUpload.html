@@ -1,0 +1,87 @@
+<template>
+    <lightning-card title={cardTitle} icon-name="standard:file">
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading files..." size="small"></lightning-spinner>
+            </template>
+
+            <!-- Drag and Drop Zone -->
+            <div
+                class={dropZoneClass}
+                ondragenter={handleDragEnter}
+                ondragover={handleDragOver}
+                ondragleave={handleDragLeave}
+                ondrop={handleDrop}
+                onclick={handleZoneClick}>
+                <lightning-icon icon-name="utility:upload" size="medium" class="slds-m-bottom_x-small"></lightning-icon>
+                <p class="slds-text-body_regular slds-m-top_x-small">
+                    <lightning-button
+                        variant="brand"
+                        label="Upload Image"
+                        icon-name="utility:upload"
+                        onclick={handleZoneClick}>
+                    </lightning-button>
+                </p>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">or drop image</p>
+                <input
+                    type="file"
+                    class="file-input"
+                    accept={acceptedFormats}
+                    onchange={handleFileSelect}
+                    data-id="fileInput"
+                    style="display:none">
+            </div>
+
+            <!-- Error Message -->
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-top_small" role="alert">
+                    <lightning-icon icon-name="utility:error" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- Uploaded Files List -->
+            <template if:true={hasFiles}>
+                <div class="slds-m-top_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_x-small">Uploaded Files</h3>
+                    <template for:each={uploadedFiles} for:item="file">
+                        <div key={file.Id} class="slds-media slds-media_center slds-m-bottom_x-small file-row">
+                            <div class="slds-media__figure">
+                                <lightning-icon icon-name={file.iconName} size="small"></lightning-icon>
+                            </div>
+                            <div class="slds-media__body">
+                                <span class="slds-truncate" title={file.Title}>{file.Title}</span>
+                                <span class="slds-text-body_small slds-text-color_weak slds-m-left_x-small">{file.formattedSize}</span>
+                            </div>
+                            <div class="slds-no-flex">
+                                <lightning-button-icon
+                                    icon-name="utility:preview"
+                                    alternative-text="Preview"
+                                    title="Preview"
+                                    data-id={file.Id}
+                                    onclick={handlePreview}>
+                                </lightning-button-icon>
+                                <lightning-button-icon
+                                    icon-name="utility:delete"
+                                    alternative-text="Delete"
+                                    title="Delete"
+                                    variant="error"
+                                    data-id={file.Id}
+                                    onclick={handleDelete}>
+                                </lightning-button-icon>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template if:false={hasFiles}>
+                <template if:false={isLoading}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_small slds-text-align_center">
+                        No files uploaded yet.
+                    </p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

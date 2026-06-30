@@ -1,0 +1,25 @@
+.banner-no-dup {
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.banner-has-dup {
+    border-radius: 0.25rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.match-link {
+    color: #0070d2;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.match-link:hover {
+    color: #005fb2;
+}
