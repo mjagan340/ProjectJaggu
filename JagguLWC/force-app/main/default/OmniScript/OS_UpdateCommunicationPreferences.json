@@ -1,0 +1,258 @@
+{
+  "Name": "OS_UpdateCommunicationPreferences",
+  "Type": "OmniScript",
+  "SubType": "Member",
+  "Language": "English",
+  "IsActive": true,
+  "Description": "Guided 4-step OmniScript to update member communication preferences including contact info, mailing/billing addresses, preferred communication channel, and text message opt-in consent.",
+  "PropertySet": {
+    "lwcComponent": true,
+    "pubSub": false,
+    "elements": [
+      {
+        "index": 0,
+        "name": "PrefillCommPreferences",
+        "type": "DataRaptorExtractAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_CommPreferences_Extract",
+          "inputMap": {
+            "memberId": "%memberId%"
+          },
+          "outputPath": "CurrentPreferences"
+        }
+      },
+      {
+        "index": 1,
+        "name": "Step1_ContactInfo",
+        "type": "Step",
+        "label": "Step 1: Contact Information",
+        "active": true,
+        "children": [
+          {
+            "name": "MemberNameDisplay",
+            "type": "DisplayText",
+            "label": "Member",
+            "value": "Updating preferences for: %CurrentPreferences.Member.MemberName%"
+          },
+          {
+            "name": "Email",
+            "type": "Email",
+            "label": "Email Address",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.Email%",
+            "validationRegex": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+            "validationMessage": "Please enter a valid email address."
+          },
+          {
+            "name": "Phone",
+            "type": "Telephone",
+            "label": "Phone Number",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.Phone%",
+            "validationRegex": "^[0-9\\-\\(\\)\\+\\s]{10,15}$",
+            "validationMessage": "Please enter a valid phone number."
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "name": "Step2_Addresses",
+        "type": "Step",
+        "label": "Step 2: Address Information",
+        "active": true,
+        "children": [
+          {
+            "name": "SameAsMailing",
+            "type": "Checkbox",
+            "label": "Billing address same as mailing address?"
+          },
+          {
+            "name": "MailingStreet",
+            "type": "Text",
+            "label": "Mailing Street",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.MailingStreet%"
+          },
+          {
+            "name": "MailingCity",
+            "type": "Text",
+            "label": "Mailing City",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.MailingCity%"
+          },
+          {
+            "name": "MailingState",
+            "type": "Select",
+            "label": "Mailing State",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.MailingState%",
+            "optionSource": "US_States"
+          },
+          {
+            "name": "MailingZip",
+            "type": "Text",
+            "label": "Mailing Zip",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.MailingZip%",
+            "validationRegex": "^[0-9]{5}(-[0-9]{4})?$",
+            "validationMessage": "Enter a valid ZIP code."
+          },
+          {
+            "name": "BillingStreet",
+            "type": "Text",
+            "label": "Billing Street",
+            "required": true,
+            "conditionalDisplay": "%SameAsMailing% != true",
+            "prefillValue": "%CurrentPreferences.Member.BillingStreet%"
+          },
+          {
+            "name": "BillingCity",
+            "type": "Text",
+            "label": "Billing City",
+            "required": true,
+            "conditionalDisplay": "%SameAsMailing% != true",
+            "prefillValue": "%CurrentPreferences.Member.BillingCity%"
+          },
+          {
+            "name": "BillingState",
+            "type": "Select",
+            "label": "Billing State",
+            "required": true,
+            "conditionalDisplay": "%SameAsMailing% != true",
+            "prefillValue": "%CurrentPreferences.Member.BillingState%",
+            "optionSource": "US_States"
+          },
+          {
+            "name": "BillingZip",
+            "type": "Text",
+            "label": "Billing Zip",
+            "required": true,
+            "conditionalDisplay": "%SameAsMailing% != true",
+            "prefillValue": "%CurrentPreferences.Member.BillingZip%",
+            "validationRegex": "^[0-9]{5}(-[0-9]{4})?$"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "name": "Step3_CommPrefs",
+        "type": "Step",
+        "label": "Step 3: Communication Preferences",
+        "active": true,
+        "children": [
+          {
+            "name": "PreferredCommunication",
+            "type": "Select",
+            "label": "Preferred Form of Communication",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.PreferredCommunication%",
+            "options": [
+              { "value": "Text", "label": "Text Message" },
+              { "value": "Email", "label": "Email" },
+              { "value": "Phone", "label": "Phone Call" },
+              { "value": "Mail", "label": "Mail" }
+            ]
+          },
+          {
+            "name": "PreferredContactTimeframe",
+            "type": "Select",
+            "label": "Preferred Contact Timeframe",
+            "required": true,
+            "prefillValue": "%CurrentPreferences.Member.PreferredContactTimeframe%",
+            "options": [
+              { "value": "Daytime", "label": "Daytime (8am-5pm)" },
+              { "value": "Evening", "label": "Evening (5pm-8pm)" },
+              { "value": "Weekend", "label": "Weekend" },
+              { "value": "Anytime", "label": "Anytime" }
+            ]
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "name": "Step4_Consent",
+        "type": "Step",
+        "label": "Step 4: Consent",
+        "active": true,
+        "children": [
+          {
+            "name": "ConsentText",
+            "type": "DisplayText",
+            "value": "By checking the box below, the member consents to receive text messages from our organization at the phone number provided. Message and data rates may apply. Reply STOP to opt out at any time."
+          },
+          {
+            "name": "TextMessageOptIn",
+            "type": "Checkbox",
+            "label": "Member consents to receive text messages",
+            "prefillValue": "%CurrentPreferences.Member.TextMessageOptIn%"
+          },
+          {
+            "name": "ConsentAttestation",
+            "type": "Checkbox",
+            "label": "I confirm that I have read the consent terms to the member and they have agreed.",
+            "required": true,
+            "validationMessage": "Attestation is required to proceed.",
+            "conditionalRequired": "%TextMessageOptIn% == true"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "name": "ReviewAndSubmit",
+        "type": "Step",
+        "label": "Review & Submit",
+        "active": true,
+        "isReview": true,
+        "children": [
+          {
+            "name": "ReviewDisplay",
+            "type": "DisplayText",
+            "label": "Review Changes",
+            "value": "Email: %Email%\nPhone: %Phone%\nPreferred Communication: %PreferredCommunication%\nPreferred Timeframe: %PreferredContactTimeframe%\nText Opt-In: %TextMessageOptIn%"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "name": "SavePreferences",
+        "type": "DataRaptorPostAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_UpdateCommPreferences_Load",
+          "inputMap": {
+            "memberId": "%memberId%",
+            "Email": "%Email%",
+            "Phone": "%Phone%",
+            "MailingStreet": "%MailingStreet%",
+            "MailingCity": "%MailingCity%",
+            "MailingState": "%MailingState%",
+            "MailingZip": "%MailingZip%",
+            "BillingStreet": "%SameAsMailing% == true ? %MailingStreet% : %BillingStreet%",
+            "BillingCity": "%SameAsMailing% == true ? %MailingCity% : %BillingCity%",
+            "BillingState": "%SameAsMailing% == true ? %MailingState% : %BillingState%",
+            "BillingZip": "%SameAsMailing% == true ? %MailingZip% : %BillingZip%",
+            "PreferredCommunication": "%PreferredCommunication%",
+            "PreferredContactTimeframe": "%PreferredContactTimeframe%",
+            "TextMessageOptIn": "%TextMessageOptIn%"
+          }
+        }
+      },
+      {
+        "index": 7,
+        "name": "SuccessStep",
+        "type": "Step",
+        "label": "Preferences Updated",
+        "active": true,
+        "isLastStep": true,
+        "children": [
+          {
+            "name": "SuccessMessage",
+            "type": "DisplayText",
+            "value": "Communication preferences have been successfully updated for this member."
+          }
+        ]
+      }
+    ]
+  }
+}

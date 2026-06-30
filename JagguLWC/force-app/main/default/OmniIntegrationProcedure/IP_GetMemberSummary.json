@@ -1,0 +1,65 @@
+{
+  "Name": "IP_GetMemberSummary",
+  "Type": "IntegrationProcedure",
+  "Description": "Orchestrates multiple DataRaptor extracts to build the complete member summary payload for the Member Record page FlexCards.",
+  "PropertySet": {
+    "ipVersion": 1,
+    "cacheKey": "MemberSummary_{memberId}",
+    "cacheable": false,
+    "elements": [
+      {
+        "index": 1,
+        "name": "GetMemberDetails",
+        "type": "DataRaptorExtractAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_MemberDetails_Extract",
+          "inputMap": {
+            "memberId": "%memberId%"
+          },
+          "outputPath": "MemberDetails"
+        }
+      },
+      {
+        "index": 2,
+        "name": "GetHIPAAAuthorizations",
+        "type": "DataRaptorExtractAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_HIPAAAuthorizations_Extract",
+          "inputMap": {
+            "memberId": "%memberId%"
+          },
+          "outputPath": "HIPAAAuthorizations"
+        }
+      },
+      {
+        "index": 3,
+        "name": "GetMembershipTimeline",
+        "type": "DataRaptorExtractAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_MembershipTimeline_Extract",
+          "inputMap": {
+            "memberId": "%memberId%"
+          },
+          "outputPath": "MembershipTimeline"
+        }
+      },
+      {
+        "index": 4,
+        "name": "AssembleMemberResponse",
+        "type": "SetValues",
+        "active": true,
+        "properties": {
+          "outputMap": {
+            "Member": "%MemberDetails.Member%",
+            "HIPAAAuthorizations": "%HIPAAAuthorizations.HIPAAAuthorizations%",
+            "MembershipTimeline": "%MembershipTimeline.TimelineEvents%",
+            "HasActiveHIPAA": "%HIPAAAuthorizations.HIPAAAuthorizations.length > 0%"
+          }
+        }
+      }
+    ]
+  }
+}

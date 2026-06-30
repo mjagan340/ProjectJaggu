@@ -1,0 +1,66 @@
+{
+  "Name": "IP_GetHouseholdSummary",
+  "Type": "IntegrationProcedure",
+  "Description": "Orchestrates multiple DataRaptor extracts to build the complete household summary payload including family members for the Household Record page.",
+  "PropertySet": {
+    "ipVersion": 1,
+    "cacheable": false,
+    "elements": [
+      {
+        "index": 1,
+        "name": "GetHouseholdDetails",
+        "type": "DataRaptorExtractAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_HouseholdDetails_Extract",
+          "inputMap": {
+            "householdId": "%householdId%"
+          },
+          "outputPath": "HouseholdDetails"
+        }
+      },
+      {
+        "index": 2,
+        "name": "GetFamilyMembers",
+        "type": "DataRaptorExtractAction",
+        "active": true,
+        "properties": {
+          "dataRaptorBundleName": "DR_FamilyMembers_Extract",
+          "inputMap": {
+            "householdId": "%householdId%"
+          },
+          "outputPath": "FamilyMembersResult"
+        }
+      },
+      {
+        "index": 3,
+        "name": "CalculateAHPPercentage",
+        "type": "SetValues",
+        "active": true,
+        "properties": {
+          "outputMap": {
+            "AHPPercentage": "%HouseholdDetails.Household.AHPMet / HouseholdDetails.Household.AHPTotal * 100%",
+            "AHPMetFormatted": "$%HouseholdDetails.Household.AHPMet%",
+            "AHPRemainingFormatted": "$%HouseholdDetails.Household.AHPRemaining%"
+          }
+        }
+      },
+      {
+        "index": 4,
+        "name": "AssembleHouseholdResponse",
+        "type": "SetValues",
+        "active": true,
+        "properties": {
+          "outputMap": {
+            "Household": "%HouseholdDetails.Household%",
+            "FamilyMembers": "%FamilyMembersResult.FamilyMembers%",
+            "FamilyMemberCount": "%FamilyMembersResult.FamilyMembers.length%",
+            "AHPPercentage": "%AHPPercentage%",
+            "AHPMetFormatted": "%AHPMetFormatted%",
+            "AHPRemainingFormatted": "%AHPRemainingFormatted%"
+          }
+        }
+      }
+    ]
+  }
+}

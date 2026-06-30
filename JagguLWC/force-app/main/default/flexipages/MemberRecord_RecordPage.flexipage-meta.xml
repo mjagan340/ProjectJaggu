@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Member Record page layout combining OmniStudio FlexCards, custom LWCs, and standard Salesforce components.</description>
+    <flexiPageType>RecordPage</flexiPageType>
+    <masterLabel>Member Record Page</masterLabel>
+    <sobjectType>Contact</sobjectType>
+    <template>
+        <name>lightning_RecordPage2</name>
+    </template>
+
+    <!-- Top Banner Region -->
+    <flexiPageRegions>
+        <name>Banner</name>
+        <type>Region</type>
+        <mode>Append</mode>
+        <itemInstances>
+            <componentInstance>
+                <componentName>c:duplicateSuggestionBanner</componentName>
+                <visibilityRule>
+                    <booleanFilter>1</booleanFilter>
+                    <criteria>
+                        <name>dupBannerCriteria</name>
+                        <operator>Equal</operator>
+                        <value>true</value>
+                    </criteria>
+                </visibilityRule>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+
+    <!-- Highlights Panel Region -->
+    <flexiPageRegions>
+        <name>Highlights</name>
+        <type>Region</type>
+        <mode>Append</mode>
+        <itemInstances>
+            <!-- OmniStudio Member Summary FlexCard -->
+            <componentInstance>
+                <componentName>omnistudio:flexCard</componentName>
+                <componentInstanceProperties>
+                    <name>cardName</name>
+                    <value>FC_MemberSummaryCard</value>
+                </componentInstanceProperties>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+
+    <!-- Main Content - Left Column (Tabs) -->
+    <flexiPageRegions>
+        <name>Main_Left</name>
+        <type>Region</type>
+        <mode>Append</mode>
+        <itemInstances>
+            <componentInstance>
+                <componentName>lightning:tabset</componentName>
+            </componentInstance>
+
+            <!-- Details Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Details</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <!-- Demographic Info -->
+                    <componentInstance>
+                        <componentName>lightning:recordForm</componentName>
+                        <componentInstanceProperties>
+                            <name>title</name><value>Demographic Info</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                    <!-- HIPAA Authorization FlexCard -->
+                    <componentInstance>
+                        <componentName>omnistudio:flexCard</componentName>
+                        <componentInstanceProperties>
+                            <name>cardName</name>
+                            <value>FC_HIPAAAuthorizationTable</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                    <!-- Communication Preferences (Standard Detail) -->
+                    <componentInstance>
+                        <componentName>lightning:recordForm</componentName>
+                        <componentInstanceProperties>
+                            <name>title</name><value>Communication Preferences</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                    <!-- Membership Timeline FlexCard -->
+                    <componentInstance>
+                        <componentName>omnistudio:flexCard</componentName>
+                        <componentInstanceProperties>
+                            <name>cardName</name>
+                            <value>FC_MembershipTimeline</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Events Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Events</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>Events</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Interactions Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Interactions</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>Interaction__c</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Needs Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Needs</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>Cases</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Medical History Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Medical History</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>Bill__c</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Related Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Related</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>OpenActivities,ActivityHistory,Opportunities</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+
+    <!-- Right Column -->
+    <flexiPageRegions>
+        <name>Main_Right</name>
+        <type>Region</type>
+        <mode>Append</mode>
+        <itemInstances>
+            <!-- CCM Files LWC -->
+            <componentInstance>
+                <componentName>c:ccmFileUpload</componentName>
+            </componentInstance>
+            <!-- Activity Timeline LWC -->
+            <componentInstance>
+                <componentName>c:memberActivityTimeline</componentName>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+</FlexiPage>

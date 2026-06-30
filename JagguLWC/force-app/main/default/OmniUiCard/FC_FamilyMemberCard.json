@@ -1,0 +1,105 @@
+{
+  "Name": "FC_FamilyMemberCard",
+  "Type": "flex",
+  "Author": "Admin",
+  "Description": "Household family members list card using a repeat block. Shows each family member card with name, designation, contact details, program, status, badges, and View Member action. Placed in the Family Members tab of the Household Record Page.",
+  "PropertySet": {
+    "datasource": {
+      "type": "IntegrationProcedure",
+      "value": "IP_GetHouseholdSummary",
+      "inputMap": {
+        "householdId": "{recordId}"
+      }
+    },
+    "cardLayout": {
+      "type": "repeatBlock",
+      "dataPath": "FamilyMembers"
+    },
+    "emptyState": {
+      "message": "No family members found for this household.",
+      "icon": "standard:groups"
+    },
+    "repeatBlock": {
+      "fields": [
+        {
+          "label": "Name",
+          "value": "{MemberName}",
+          "bold": true,
+          "size": "medium"
+        },
+        {
+          "label": "Designation",
+          "value": "{Designation}"
+        },
+        {
+          "label": "Email",
+          "value": "{Email}",
+          "type": "email"
+        },
+        {
+          "label": "Phone",
+          "value": "{Phone}",
+          "type": "phone"
+        },
+        {
+          "label": "Date of Birth",
+          "value": "{DateOfBirth}",
+          "type": "date"
+        },
+        {
+          "label": "SSN",
+          "value": "{MaskedSSN}"
+        },
+        {
+          "label": "MS Program",
+          "value": "{MSProgram}"
+        },
+        {
+          "label": "Acct Status",
+          "value": "{AccountStatus}",
+          "conditionalStyle": [
+            { "condition": "{AccountStatus} == 'Active'", "class": "slds-badge slds-badge_success" }
+          ]
+        },
+        {
+          "label": "Effective Since",
+          "value": "{EffectiveSince}",
+          "type": "date"
+        },
+        {
+          "label": "Lapse in Membership",
+          "value": "{LapseInMembership}"
+        }
+      ],
+      "conditionalBadges": [
+        {
+          "label": "Maternity Event",
+          "condition": "{MaternityEvent} == true",
+          "class": "slds-badge slds-badge_success"
+        },
+        {
+          "label": "HIPAA Expiring Soon",
+          "condition": "{HIPAAExpiringSoon} == true",
+          "class": "slds-badge slds-badge_warning"
+        },
+        {
+          "label": "Special Care",
+          "condition": "{SpecialCare} == true",
+          "class": "slds-badge slds-badge_inverse"
+        }
+      ],
+      "actions": [
+        {
+          "label": "View Member",
+          "type": "navigation",
+          "target": "standard__recordPage",
+          "actionMap": {
+            "recordId": "{MemberId}",
+            "objectApiName": "Contact",
+            "actionName": "view"
+          }
+        }
+      ]
+    }
+  }
+}

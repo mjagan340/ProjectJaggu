@@ -1,0 +1,37 @@
+{
+  "Name": "DR_HouseholdDetails_Extract",
+  "Type": "Extract",
+  "SubType": "SObject",
+  "Description": "Extracts household-level summary data for Household Summary FlexCard including AHP financials and membership status.",
+  "PropertySet": {
+    "extract": {
+      "objectList": [
+        {
+          "name": "Account",
+          "alias": "Household",
+          "where": "Id = :householdId",
+          "fields": [
+            { "name": "Id", "alias": "HouseholdId" },
+            { "name": "Name", "alias": "HouseholdName" },
+            { "name": "Household_ID__c", "alias": "HouseholdNumber" },
+            { "name": "BillingStreet", "alias": "Street" },
+            { "name": "BillingCity", "alias": "City" },
+            { "name": "BillingState", "alias": "State" },
+            { "name": "BillingPostalCode", "alias": "Zip" },
+            { "name": "AHP_Met__c", "alias": "AHPMet" },
+            { "name": "AHP_Remaining__c", "alias": "AHPRemaining" },
+            { "name": "AHP_Total__c", "alias": "AHPTotal" },
+            { "name": "MS_Program__c", "alias": "MSProgram" },
+            { "name": "Account_Status__c", "alias": "AccountStatus" },
+            { "name": "Effective_Date__c", "alias": "EffectiveDate" },
+            { "name": "HP_or_HID__c", "alias": "HPorHID" },
+            { "name": "Share_Account__c", "alias": "ShareAccount" },
+            { "name": "Network_Affiliation__c", "alias": "NetworkAffiliation" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

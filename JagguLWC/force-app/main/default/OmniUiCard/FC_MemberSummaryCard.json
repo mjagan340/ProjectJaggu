@@ -1,0 +1,82 @@
+{
+  "Name": "FC_MemberSummaryCard",
+  "Type": "flex",
+  "Author": "Admin",
+  "Description": "Member summary header card showing member name, ID, account status, effective date, lapse status, HP/HID, network affiliation, and badge. Placed in the highlights region of the Member Lightning Record Page.",
+  "PropertySet": {
+    "datasource": {
+      "type": "IntegrationProcedure",
+      "value": "IP_GetMemberSummary",
+      "inputMap": {
+        "memberId": "{recordId}"
+      }
+    },
+    "cardLayout": {
+      "type": "singleRecord",
+      "dataPath": "Member"
+    },
+    "fields": [
+      {
+        "label": "Member Name",
+        "value": "{MemberName}",
+        "size": "large",
+        "bold": true
+      },
+      {
+        "label": "Member ID",
+        "value": "{MemberID}"
+      },
+      {
+        "label": "Acct Status",
+        "value": "{AccountStatus}",
+        "conditionalStyle": [
+          { "condition": "{AccountStatus} == 'Active'", "class": "slds-badge slds-badge_success" },
+          { "condition": "{AccountStatus} == 'Inactive'", "class": "slds-badge slds-badge_error" }
+        ]
+      },
+      {
+        "label": "Effective Date",
+        "value": "{EffectiveDate}",
+        "type": "date"
+      },
+      {
+        "label": "Lapse in Me...",
+        "value": "{LapseInMembership}"
+      },
+      {
+        "label": "HP or HID",
+        "value": "{HPorHID}"
+      },
+      {
+        "label": "Network Affl...",
+        "value": "{NetworkAffiliation}"
+      },
+      {
+        "label": "Badge Name",
+        "value": "{BadgeName}",
+        "type": "badge",
+        "conditionalDisplay": "{BadgeName} != null"
+      }
+    ],
+    "actions": [
+      {
+        "label": "Edit",
+        "type": "navigation",
+        "target": "standard__recordPage",
+        "actionMap": { "recordId": "{MemberId}", "actionName": "edit" }
+      },
+      {
+        "label": "Start Conversation",
+        "type": "omniscript",
+        "target": "OS_StartMemberConversation",
+        "actionMap": { "memberId": "{MemberId}" }
+      },
+      {
+        "label": "New Opportunity",
+        "type": "quickAction",
+        "target": "NewOpportunity",
+        "actionMap": { "WhoId": "{MemberId}" }
+      }
+    ]
+  }
+}

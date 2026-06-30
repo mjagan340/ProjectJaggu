@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Household Record page layout combining OmniStudio FlexCards, AHP Progress Bar LWC, and standard Salesforce components.</description>
+    <flexiPageType>RecordPage</flexiPageType>
+    <masterLabel>Household Record Page</masterLabel>
+    <sobjectType>Account</sobjectType>
+    <template>
+        <name>lightning_RecordPage2</name>
+    </template>
+
+    <!-- Highlights Region -->
+    <flexiPageRegions>
+        <name>Highlights</name>
+        <type>Region</type>
+        <mode>Append</mode>
+        <itemInstances>
+            <!-- AHP Progress Bar LWC embedded in header area -->
+            <componentInstance>
+                <componentName>c:ahpProgressBar</componentName>
+            </componentInstance>
+            <!-- Household Summary FlexCard -->
+            <componentInstance>
+                <componentName>omnistudio:flexCard</componentName>
+                <componentInstanceProperties>
+                    <name>cardName</name>
+                    <value>FC_HouseholdSummaryCard</value>
+                </componentInstanceProperties>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+
+    <!-- Main Left (Tabs) -->
+    <flexiPageRegions>
+        <name>Main_Left</name>
+        <type>Region</type>
+        <mode>Append</mode>
+        <itemInstances>
+            <!-- Family Members Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Family Members</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <!-- Duplicate Banner -->
+                    <componentInstance>
+                        <componentName>c:duplicateSuggestionBanner</componentName>
+                    </componentInstance>
+                    <!-- Family Member Repeat FlexCard -->
+                    <componentInstance>
+                        <componentName>omnistudio:flexCard</componentName>
+                        <componentInstanceProperties>
+                            <name>cardName</name>
+                            <value>FC_FamilyMemberCard</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Events Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Events</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>Events</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Interactions Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Interactions</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>Interaction__c</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Needs Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Needs</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>Cases</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+
+            <!-- Related Tab -->
+            <componentInstance>
+                <componentName>flexipage:tab</componentName>
+                <componentInstanceProperties>
+                    <name>label</name><value>Related</value>
+                </componentInstanceProperties>
+                <itemInstances>
+                    <componentInstance>
+                        <componentName>force:relatedListContainer</componentName>
+                        <componentInstanceProperties>
+                            <name>relatedLists</name><value>OpenActivities,Opportunities,Contacts</value>
+                        </componentInstanceProperties>
+                    </componentInstance>
+                </itemInstances>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+
+    <!-- Right Column -->
+    <flexiPageRegions>
+        <name>Main_Right</name>
+        <type>Region</type>
+        <mode>Append</mode>
+        <itemInstances>
+            <!-- CCM Files LWC -->
+            <componentInstance>
+                <componentName>c:ccmFileUpload</componentName>
+            </componentInstance>
+            <!-- Activity Timeline LWC -->
+            <componentInstance>
+                <componentName>c:memberActivityTimeline</componentName>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+</FlexiPage>

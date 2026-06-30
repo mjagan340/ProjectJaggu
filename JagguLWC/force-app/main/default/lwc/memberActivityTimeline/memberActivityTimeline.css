@@ -1,0 +1,25 @@
+.timeline-detail-card {
+    background: #f8f8f8;
+    border-left: 3px solid #0070d2;
+}
+
+.timeline-icon-call lightning-icon {
+    --sds-c-icon-color-foreground-default: #2e844a;
+}
+
+.timeline-icon-email lightning-icon {
+    --sds-c-icon-color-foreground-default: #0070d2;
+}
+
+.timeline-icon-bill lightning-icon {
+    --sds-c-icon-color-foreground-default: #ba0517;
+}
+
+.timeline-icon-case lightning-icon {
+    --sds-c-icon-color-foreground-default: #f9a825;
+}
+
+.slds-timeline__item:hover {
+    background: #f4f6f9;
+    cursor: pointer;
+}

@@ -1,0 +1,36 @@
+{
+  "Name": "DR_CommPreferences_Extract",
+  "Type": "Extract",
+  "SubType": "SObject",
+  "Description": "Extracts communication preferences for prefilling the Update Communication Preferences OmniScript.",
+  "PropertySet": {
+    "extract": {
+      "objectList": [
+        {
+          "name": "Contact",
+          "alias": "Member",
+          "where": "Id = :memberId",
+          "fields": [
+            { "name": "Id", "alias": "MemberId" },
+            { "name": "Name", "alias": "MemberName" },
+            { "name": "Email", "alias": "Email" },
+            { "name": "Phone", "alias": "Phone" },
+            { "name": "MailingStreet", "alias": "MailingStreet" },
+            { "name": "MailingCity", "alias": "MailingCity" },
+            { "name": "MailingState", "alias": "MailingState" },
+            { "name": "MailingPostalCode", "alias": "MailingZip" },
+            { "name": "Billing_Street__c", "alias": "BillingStreet" },
+            { "name": "Billing_City__c", "alias": "BillingCity" },
+            { "name": "Billing_State__c", "alias": "BillingState" },
+            { "name": "Billing_Postal_Code__c", "alias": "BillingZip" },
+            { "name": "Preferred_Communication__c", "alias": "PreferredCommunication" },
+            { "name": "Preferred_Contact_Timeframe__c", "alias": "PreferredContactTimeframe" },
+            { "name": "Text_Message_Opt_In__c", "alias": "TextMessageOptIn" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

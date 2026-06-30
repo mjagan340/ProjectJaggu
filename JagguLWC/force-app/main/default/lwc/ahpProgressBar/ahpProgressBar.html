@@ -1,0 +1,46 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading AHP data..." size="x-small"></lightning-spinner>
+    </template>
+
+    <template if:false={isLoading}>
+        <template if:true={hasData}>
+            <div class="ahp-container">
+                <!-- AHP Labels Row -->
+                <template if:true={showLabels}>
+                    <div class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                        <div class="ahp-met-label">
+                            <span class="slds-text-body_small slds-text-color_weak">AHP Met</span>
+                            <p class="slds-text-heading_small slds-text-color_success ahp-amount">{ahpMetFormatted}</p>
+                        </div>
+                        <div class="ahp-remaining-label slds-text-align_right">
+                            <span class="slds-text-body_small slds-text-color_weak">AHP Remaining</span>
+                            <p class="slds-text-heading_small ahp-amount">{ahpRemainingFormatted}</p>
+                        </div>
+                    </div>
+                </template>
+
+                <!-- Progress Bar -->
+                <div class="slds-progress-bar slds-progress-bar_circular" role="progressbar"
+                     aria-valuenow={percentage} aria-valuemin="0" aria-valuemax="100"
+                     title={progressTitle}>
+                    <span class={progressBarClass} style={progressBarStyle}>
+                        <span class="slds-assistive-text">{progressTitle}</span>
+                    </span>
+                </div>
+
+                <!-- Tooltip -->
+                <div class="slds-m-top_xx-small">
+                    <span class="slds-text-body_small slds-text-color_weak">{progressTitle}</span>
+                    <template if:true={isOverpaid}>
+                        <span class="slds-badge slds-badge_success slds-m-left_x-small">AHP Complete</span>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={hasData}>
+            <p class="slds-text-body_small slds-text-color_weak">AHP data unavailable.</p>
+        </template>
+    </template>
+</template>

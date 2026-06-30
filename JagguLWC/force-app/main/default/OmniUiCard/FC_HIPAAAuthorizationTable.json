@@ -1,0 +1,82 @@
+{
+  "Name": "FC_HIPAAAuthorizationTable",
+  "Type": "flex",
+  "Author": "Admin",
+  "Description": "Displays HIPAA Authorization records for the current member in a table layout with conditional status formatting and row actions for View, Edit, and Renew.",
+  "PropertySet": {
+    "datasource": {
+      "type": "DataRaptorExtract",
+      "value": "DR_HIPAAAuthorizations_Extract",
+      "inputMap": {
+        "memberId": "{recordId}"
+      }
+    },
+    "cardLayout": {
+      "type": "table",
+      "dataPath": "HIPAAAuthorizations"
+    },
+    "emptyState": {
+      "message": "No HIPAA Authorizations found for this member.",
+      "icon": "standard:shield"
+    },
+    "tableColumns": [
+      {
+        "label": "Name",
+        "fieldName": "AuthorizedName",
+        "type": "text"
+      },
+      {
+        "label": "Phone",
+        "fieldName": "AuthorizedPhone",
+        "type": "phone"
+      },
+      {
+        "label": "Email",
+        "fieldName": "AuthorizedEmail",
+        "type": "email"
+      },
+      {
+        "label": "Status",
+        "fieldName": "Status",
+        "type": "badge",
+        "conditionalStyle": [
+          { "condition": "{Status} == 'Active'", "class": "slds-badge slds-badge_success" },
+          { "condition": "{Status} == 'Expiring Soon'", "class": "slds-badge slds-badge_warning" },
+          { "condition": "{Status} == 'Expired'", "class": "slds-badge slds-badge_error" },
+          { "condition": "{Status} == 'Revoked'", "class": "slds-badge slds-badge_inverse" }
+        ]
+      },
+      {
+        "label": "Exp Date",
+        "fieldName": "ExpirationDate",
+        "type": "date"
+      }
+    ],
+    "rowActions": [
+      {
+        "label": "View",
+        "type": "navigation",
+        "target": "standard__recordPage",
+        "actionMap": { "recordId": "{AuthId}", "actionName": "view" }
+      },
+      {
+        "label": "Edit",
+        "type": "navigation",
+        "target": "standard__recordPage",
+        "actionMap": { "recordId": "{AuthId}", "actionName": "edit" }
+      },
+      {
+        "label": "Renew Authorization",
+        "type": "quickAction",
+        "target": "HIPAA_Authorization__c.RenewAuthorization",
+        "actionMap": { "recordId": "{AuthId}" }
+      },
+      {
+        "label": "Delete",
+        "type": "delete",
+        "actionMap": { "recordId": "{AuthId}" },
+        "confirmMessage": "Are you sure you want to delete this authorization record?"
+      }
+    ]
+  }
+}

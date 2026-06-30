@@ -1,0 +1,35 @@
+{
+  "Name": "DR_UpdateCommPreferences_Load",
+  "Type": "Load",
+  "SubType": "SObject",
+  "Description": "Saves updated communication preferences back to the Contact record after OmniScript submission.",
+  "PropertySet": {
+    "load": {
+      "objectList": [
+        {
+          "name": "Contact",
+          "alias": "Member",
+          "operation": "Update",
+          "where": "Id = :memberId",
+          "fields": [
+            { "name": "Email", "source": "Email" },
+            { "name": "Phone", "source": "Phone" },
+            { "name": "MailingStreet", "source": "MailingStreet" },
+            { "name": "MailingCity", "source": "MailingCity" },
+            { "name": "MailingState", "source": "MailingState" },
+            { "name": "MailingPostalCode", "source": "MailingZip" },
+            { "name": "Billing_Street__c", "source": "BillingStreet" },
+            { "name": "Billing_City__c", "source": "BillingCity" },
+            { "name": "Billing_State__c", "source": "BillingState" },
+            { "name": "Billing_Postal_Code__c", "source": "BillingZip" },
+            { "name": "Preferred_Communication__c", "source": "PreferredCommunication" },
+            { "name": "Preferred_Contact_Timeframe__c", "source": "PreferredContactTimeframe" },
+            { "name": "Text_Message_Opt_In__c", "source": "TextMessageOptIn" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

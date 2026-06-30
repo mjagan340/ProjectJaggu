@@ -1,0 +1,40 @@
+{
+  "Name": "DR_MemberConversation_Extract",
+  "Type": "Extract",
+  "SubType": "SObject",
+  "Description": "Extracts member and household details to prefill the Start Member Conversation OmniScript.",
+  "PropertySet": {
+    "extract": {
+      "objectList": [
+        {
+          "name": "Contact",
+          "alias": "Member",
+          "where": "Id = :memberId",
+          "fields": [
+            { "name": "Id", "alias": "MemberId" },
+            { "name": "Name", "alias": "MemberName" },
+            { "name": "Member_ID__c", "alias": "MemberNumber" },
+            { "name": "Account_Status__c", "alias": "AccountStatus" },
+            { "name": "Birthdate", "alias": "DateOfBirth" },
+            { "name": "Email", "alias": "Email" },
+            { "name": "Phone", "alias": "Phone" },
+            { "name": "AccountId", "alias": "HouseholdId" },
+            { "name": "Account.Name", "alias": "HouseholdName" }
+          ]
+        },
+        {
+          "name": "HIPAA_Authorization__c",
+          "alias": "HIPAAAuthorizations",
+          "where": "Member__c = :memberId AND Authorization_Status__c = 'Active'",
+          "fields": [
+            { "name": "Id", "alias": "AuthId" },
+            { "name": "Authorized_Person_Name__c", "alias": "AuthorizedName" },
+            { "name": "Authorization_Status__c", "alias": "Status" }
+          ]
+        }
+      ]
+    }
+  },
+  "InputType": "Default",
+  "OutputType": "Default"
+}

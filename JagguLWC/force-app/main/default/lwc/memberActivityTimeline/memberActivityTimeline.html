@@ -1,0 +1,95 @@
+<template>
+    <lightning-card title="Activity" icon-name="standard:activity">
+        <!-- Filter Bar -->
+        <div slot="actions">
+            <lightning-button-group>
+                <lightning-button label="All" variant={allVariant} onclick={filterAll}></lightning-button>
+                <lightning-button label="Calls" variant={callsVariant} onclick={filterCalls}></lightning-button>
+                <lightning-button label="Emails" variant={emailsVariant} onclick={filterEmails}></lightning-button>
+                <lightning-button label="Bills" variant={billsVariant} onclick={filterBills}></lightning-button>
+                <lightning-button label="Cases" variant={casesVariant} onclick={filterCases}></lightning-button>
+            </lightning-button-group>
+        </div>
+
+        <div class="slds-card__body slds-card__body_inner">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading activities..." size="small"></lightning-spinner>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={hasItems}>
+                    <ul class="slds-timeline">
+                        <template for:each={filteredItems} for:item="item">
+                            <li key={item.id} class="slds-timeline__item">
+                                <div class="slds-timeline__item-detail" data-id={item.id} onclick={toggleExpand}>
+                                    <span class="slds-assistive-text">{item.type}</span>
+                                    <div class="slds-media slds-media_timeline slds-timeline__media">
+                                        <div class="slds-media__figure slds-media__figure_timeline">
+                                            <button class="slds-button slds-button_icon" title="Toggle expand">
+                                                <lightning-icon
+                                                    icon-name={item.icon}
+                                                    size="small"
+                                                    class={item.iconClass}>
+                                                </lightning-icon>
+                                            </button>
+                                        </div>
+                                        <div class="slds-media__body">
+                                            <div class="slds-grid slds-grid_align-spread slds-timeline__trigger">
+                                                <div class="slds-truncate_container_75">
+                                                    <h3 class="slds-truncate" title={item.title}>
+                                                        <a onclick={handleItemClick} data-id={item.id}>{item.title}</a>
+                                                    </h3>
+                                                    <p class="slds-text-body_small slds-text-color_weak">{item.subtitle}</p>
+                                                </div>
+                                                <div class="slds-no-flex">
+                                                    <span class="slds-text-body_small slds-text-color_weak">{item.formattedDate}</span>
+                                                </div>
+                                            </div>
+
+                                            <!-- Expanded Detail Panel -->
+                                            <template if:true={item.isExpanded}>
+                                                <div class="slds-box slds-box_x-small slds-m-top_x-small timeline-detail-card">
+                                                    <template if:true={item.billNumber}>
+                                                        <p><strong>Bill #:</strong> {item.billNumber}</p>
+                                                    </template>
+                                                    <template if:true={item.careType}>
+                                                        <p><strong>Related to:</strong> {item.careType}</p>
+                                                    </template>
+                                                    <template if:true={item.serviceDate}>
+                                                        <p><strong>Date of Service:</strong> {item.serviceDate}</p>
+                                                    </template>
+                                                    <template if:true={item.paymentStatus}>
+                                                        <p><strong>Payment:</strong> {item.paymentStatus}</p>
+                                                    </template>
+                                                    <template if:true={item.description}>
+                                                        <p class="slds-m-top_x-small">{item.description}</p>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+
+                    <template if:true={hasMore}>
+                        <div class="slds-align_absolute-center slds-m-top_small">
+                            <lightning-button
+                                label="Show All Activities"
+                                onclick={loadMore}
+                                variant="neutral">
+                            </lightning-button>
+                        </div>
+                    </template>
+                </template>
+
+                <template if:false={hasItems}>
+                    <div class="slds-align_absolute-center slds-p-around_large">
+                        <p class="slds-text-body_regular slds-text-color_weak">No activities found.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

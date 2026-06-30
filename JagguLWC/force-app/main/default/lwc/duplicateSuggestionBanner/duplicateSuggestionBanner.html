@@ -1,0 +1,52 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Checking for duplicates..." size="x-small"></lightning-spinner>
+    </template>
+
+    <template if:false={isLoading}>
+        <!-- No Duplicates -->
+        <template if:true={noDuplicates}>
+            <div class="slds-notify slds-notify_alert slds-alert_success banner-no-dup" role="status">
+                <lightning-icon icon-name="utility:check" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                We didn't find any duplicates for this account.
+            </div>
+        </template>
+
+        <!-- Possible Duplicate or Related Record -->
+        <template if:true={hasSuggestions}>
+            <div class="slds-notify slds-notify_alert slds-alert_warning banner-has-dup" role="alert">
+                <lightning-icon icon-name="utility:warning" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                <span class="slds-m-right_small">{bannerMessage}</span>
+
+                <template for:each={suggestions} for:item="match">
+                    <span key={match.Id} class="slds-m-right_x-small">
+                        <a onclick={handleOpenRecord} data-id={match.Id} class="match-link">
+                            {match.displayName}
+                        </a>
+                        <span class="slds-text-body_small slds-text-color_weak">
+                            ({match.matchReason})
+                        </span>
+                    </span>
+                </template>
+
+                <div class="slds-m-left_auto slds-no-flex slds-grid slds-grid_vertical-align-center">
+                    <template if:true={showCompare}>
+                        <lightning-button
+                            label="Compare"
+                            variant="neutral"
+                            size="small"
+                            onclick={handleCompare}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                    </template>
+                    <lightning-button
+                        label="Dismiss"
+                        variant="neutral"
+                        size="small"
+                        onclick={handleDismiss}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+    </template>
+</template>
