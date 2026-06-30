@@ -7,7 +7,7 @@
     </targets>
     <targetConfigs>
         <targetConfig targets="lightning__RecordPage">
-            <property name="showLabels" type="Boolean" default="true" label="Show AHP Labels"/>
+            <property name="showLabels" type="Boolean" default="false" label="Show AHP Labels"/>
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

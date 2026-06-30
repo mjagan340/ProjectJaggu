@@ -1,12 +1,11 @@
-# List files or directories below to ignore them when running force:source:push, force:source:pull, and force:source:status
-# More information: https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_exclude_source.htm
-#
+# Standard SFDX ignores
+.sfdx
+.sf
+.vscode
 
-package.xml
+# FlexiPages - configure these manually in Lightning App Builder after deploy
+**/flexipages/MemberRecord_RecordPage.flexipage-meta.xml
+**/flexipages/HouseholdRecord_RecordPage.flexipage-meta.xml
 
-# LWC configuration files
-**/jsconfig.json
-**/.eslintrc.json
-
-# LWC Jest
-**/__tests__/**
+# Pre-existing component without local source files
+**/lwc/fitstlwc

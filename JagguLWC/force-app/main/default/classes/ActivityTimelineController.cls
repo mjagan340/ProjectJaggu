@@ -16,8 +16,13 @@ public with sharing class ActivityTimelineController {
 
         timeline.sort();
 
-        Integer end = Math.min(offsetVal + limitVal, timeline.size());
-        return (offsetVal < timeline.size()) ? timeline.subList(offsetVal, end) : new List<ActivityTimelineWrapper>();
+        if (offsetVal >= timeline.size()) return new List<ActivityTimelineWrapper>();
+        Integer endIndex = Math.min(offsetVal + limitVal, timeline.size());
+        List<ActivityTimelineWrapper> page = new List<ActivityTimelineWrapper>();
+        for (Integer i = offsetVal; i < endIndex; i++) {
+            page.add(timeline[i]);
+        }
+        return page;
     }
 
     private static List<ActivityTimelineWrapper> getTasks(Id recordId, Integer lim) {

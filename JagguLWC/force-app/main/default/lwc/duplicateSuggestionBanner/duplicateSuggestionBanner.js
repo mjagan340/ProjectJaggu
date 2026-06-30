@@ -81,12 +81,12 @@ export default class DuplicateSuggestionBanner extends NavigationMixin(Lightning
             .then(() => {
                 this.isDismissed = true;
             })
-            .catch(() => {
+            .catch(function() {
                 this.dispatchEvent(new ShowToastEvent({
                     title: 'Error',
                     message: 'Could not dismiss suggestion.',
                     variant: 'error'
                 }));
-            });
+            }.bind(this));
     }
 }

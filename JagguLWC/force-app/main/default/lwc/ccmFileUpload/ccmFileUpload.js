@@ -1,10 +1,10 @@
 import { LightningElement, api, track, wire } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { NavigationMixin } from 'lightning/navigation';
-import { getRecord } from 'lightning/uiRecordApi';
 import { refreshApex } from '@salesforce/apex';
 import getRelatedFiles from '@salesforce/apex/CcmFileController.getRelatedFiles';
 import deleteFile from '@salesforce/apex/CcmFileController.deleteFile';
+import uploadFile from '@salesforce/apex/CcmFileController.uploadFile';
 
 const MAX_FILE_SIZE_DEFAULT = 10;
 const ACCEPTED_FORMATS_DEFAULT = '.jpg,.jpeg,.png,.pdf';
@@ -101,24 +101,21 @@ export default class CcmFileUpload extends NavigationMixin(LightningElement) {
         const reader = new FileReader();
         reader.onload = () => {
             const base64 = reader.result.split(',')[1];
-            import('@salesforce/apex/CcmFileController.uploadFile')
-                .then(({ default: uploadFileApex }) => {
-                    return uploadFileApex({
-                        recordId: this.recordId,
-                        fileName: file.name,
-                        base64Data: base64,
-                        contentType: file.type
-                    });
-                })
-                .then(() => {
-                    this.isLoading = false;
-                    this.showToast('Success', `${file.name} uploaded successfully.`, 'success');
-                    return refreshApex(this.wiredFilesResult);
-                })
-                .catch(error => {
-                    this.isLoading = false;
-                    this.errorMessage = `Upload failed: ${error.body?.message || 'Unknown error'}`;
-                });
+            uploadFile({
+                recordId: this.recordId,
+                fileName: file.name,
+                base64Data: base64,
+                contentType: file.type
+            })
+            .then(() => {
+                this.isLoading = false;
+                this.showToast('Success', `${file.name} uploaded successfully.`, 'success');
+                return refreshApex(this.wiredFilesResult);
+            })
+            .catch(error => {
+                this.isLoading = false;
+                this.errorMessage = `Upload failed: ${(error.body && error.body.message) || 'Unknown error'}`;
+            });
         };
         reader.readAsDataURL(file);
     }

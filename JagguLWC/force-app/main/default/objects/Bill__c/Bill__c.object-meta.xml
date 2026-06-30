@@ -26,6 +26,7 @@
         <fullName>Member__c</fullName>
         <externalId>false</externalId>
         <label>Member</label>
+        <deleteConstraint>Restrict</deleteConstraint>
         <referenceTo>Contact</referenceTo>
         <relationshipLabel>Bills</relationshipLabel>
         <relationshipName>Bills</relationshipName>

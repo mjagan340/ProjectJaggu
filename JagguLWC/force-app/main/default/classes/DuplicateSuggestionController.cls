@@ -14,7 +14,7 @@ public with sharing class DuplicateSuggestionController {
         try {
             Contact current = [
                 SELECT Id, FirstName, LastName, Email, Phone, Birthdate,
-                       MailingPostalCode, Member_ID__c, AccountId
+                       MailingPostalCode, AccountId
                 FROM Contact
                 WHERE Id = :recordId
                 LIMIT 1

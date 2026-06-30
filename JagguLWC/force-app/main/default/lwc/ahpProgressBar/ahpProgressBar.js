@@ -3,7 +3,7 @@ import getAhpData from '@salesforce/apex/AhpController.getAhpData';
 
 export default class AhpProgressBar extends LightningElement {
     @api recordId;
-    @api showLabels = true;
+    @api showLabels = false;
 
     @track ahpMet = 0;
     @track ahpRemaining = 0;

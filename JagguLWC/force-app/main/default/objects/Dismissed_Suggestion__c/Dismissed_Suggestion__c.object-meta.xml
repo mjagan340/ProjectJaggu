@@ -11,7 +11,7 @@
     <enableReports>false</enableReports>
     <enableSearch>false</enableSearch>
     <enableSharing>true</enableSharing>
-    <enableStreamingApi>false</enableStreamingApi>
+    <enableStreamingApi>true</enableStreamingApi>
     <label>Dismissed Suggestion</label>
     <nameField>
         <label>Dismissed Suggestion Name</label>
